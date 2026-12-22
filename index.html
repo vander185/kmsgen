@@ -127,6 +127,7 @@ h1{font-size:clamp(38px,5.4vw,70px);line-height:1.05}
 <div class="carte"></div>
 </div>
 <p class="aide">Essayez la borne : commandez, puis payez. Démonstration, aucun paiement réel.</p>
+<a class="btn" href="borne.html" style="position:relative;z-index:1;margin-bottom:34px">Ouvrir la simulation complète</a>
 </div>
 </div></section>
 
@@ -147,6 +148,7 @@ dl{margin:0;border-top:1px solid var(--nuit)}dl div{display:grid;grid-template-c
 .trajet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(48px,7vw,88px);background:var(--nuit);color:#fff;border-radius:4px}
 .trajet figure{margin:0;padding:34px clamp(16px,3vw,36px);display:grid;gap:22px;align-content:end;position:relative}
 .trajet figure+figure{border-inline-start:1px solid #33427F}
+.essai{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;background:var(--champagne);border-radius:4px;margin-top:20px;padding:28px clamp(16px,3vw,36px)}.essai>div{flex:1 1 340px}.essai h3{font-size:28px;margin-bottom:8px}.essai .btn{background:var(--nuit);color:#fff}
 .trajet svg{width:100%;height:auto;max-height:230px}.trajet figcaption{color:#D5DCF4}.trajet figcaption b{display:block;font:400 22px/1.3 Tenor,serif;color:#fff}
 ol{list-style:none;padding:0;margin:clamp(48px,7vw,88px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:e}
 ol li{counter-increment:e;border-top:3px solid var(--or);padding-top:18px}ol li::before{content:counter(e);font:400 44px/1 Tenor,serif;display:block;margin-bottom:14px}ol h3{margin-bottom:8px}
@@ -169,6 +171,7 @@ ol li{counter-increment:e;border-top:3px solid var(--or);padding-top:18px}ol li:
 <figure><svg viewBox="0 0 240 200" aria-hidden="true"><rect x="16" y="34" width="208" height="128" rx="8" fill="#05091C" stroke="url(#g)" stroke-width="3"/><rect x="28" y="46" width="56" height="104" rx="3" fill="#fff"/><rect x="92" y="46" width="56" height="104" rx="3" fill="#fff"/><rect x="156" y="46" width="56" height="104" rx="3" fill="#E6D2A2"/><g font-family="Tenor" font-size="22" fill="#0B1538"><text x="34" y="70">40</text><text x="98" y="70">41</text><text x="162" y="70">42</text></g><g stroke="#0B1538" stroke-width="3" opacity=".55"><path d="M35 84h40M35 96h30M35 108h36M99 84h34M99 96h40M163 84h40M163 96h28M163 108h34M163 120h22"/></g><path d="M100 162h40l6 20H94z" fill="url(#g)"/></svg><figcaption><b>En cuisine</b>La commande s'affiche aussitôt, avec tous les détails.</figcaption></figure>
 <figure><svg viewBox="0 0 240 200" aria-hidden="true"><path d="M70 0v26M170 0v26" stroke="url(#g)" stroke-width="4"/><rect x="10" y="26" width="220" height="130" rx="6" fill="#1A2F7E" stroke="url(#g)" stroke-width="3"/><rect x="118" y="29" width="109" height="124" fill="#5EE0D0"/><g font-family="Tenor" fill="#fff"><text x="26" y="56" font-size="15">En cours</text><text x="26" y="96" font-size="30">43</text><text x="26" y="134" font-size="30">44</text></g><g font-family="Tenor" fill="#0B1538"><text x="132" y="56" font-size="15">Prête</text><text x="130" y="126" font-size="72">42</text></g></svg><figcaption><b>Dans la salle</b>Le numéro passe en « Prête » : le client vient chercher sa commande.</figcaption></figure>
 </div>
+<div class="essai"><div><h3>Essayez le parcours complet</h3><p>Commandez, payez, puis suivez votre numéro en cuisine et dans la salle. Mettez le nom de votre commerce, changez une couleur ou un prix.</p></div><a class="btn" href="borne.html">Lancer la simulation</a></div>
 <ol>
 <li><h3>Visite</h3><p>Nous regardons l'emplacement, vos habitudes et vos besoins.</p></li>
 <li><h3>Préparation</h3><p>Votre logo, votre carte et vos prix sont mis en place dans la borne.</p></li>
