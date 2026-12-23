@@ -62,7 +62,7 @@ if(!calme)setInterval(()=>{if(document.hidden)return;d[k].classList.remove('on')
 
 // Vidéo : chargée seulement au clic
 const film=$('#film-kms');film.poster=`/video/affiche-${langue}.jpg`;
-$('#lire').onclick=()=>{film.src=`/video/kms-${langue}.mp4?v=3`;film.controls=true;$('#lire').hidden=true;film.play().catch(()=>{});film.focus()};
+$('#lire').onclick=()=>{film.src=`/video/kms-${langue}.mp4?v=4`;film.controls=true;$('#lire').hidden=true;film.play().catch(()=>{});film.focus()};
 
 // Demande de devis
 const copie=async(t,ok,non)=>{try{await navigator.clipboard.writeText(t);return ok}catch{return non}};
