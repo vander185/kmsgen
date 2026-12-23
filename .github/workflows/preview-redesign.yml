@@ -1,0 +1,40 @@
+name: Preview redesign (isolated)
+
+on:
+  push:
+    branches:
+      - redesign-kmsgen-dec-2026
+    paths:
+      - '**'
+      - '.github/workflows/preview-redesign.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: kmsgen-redesign-preview
+  cancel-in-progress: true
+
+jobs:
+  deploy-preview:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+        with:
+          ref: redesign-kmsgen-dec-2026
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload preview files
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy preview
+        id: deployment
+        uses: actions/deploy-pages@v4
