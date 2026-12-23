@@ -198,6 +198,8 @@ footer .in{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,
 [dir=rtl] body{line-height:1.8}[dir=rtl] :is(h1,h2,h3,.t){line-height:1.4}[dir=rtl] .pub .t,[dir=rtl] .web .t,[dir=rtl] .vue .t{line-height:1.3}[dir=rtl] h1{font-size:clamp(34px,3.7vw,60px)}[dir=rtl] .lire svg{margin:0 0 0 6%}
 svg{direction:ltr}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.liens{display:flex;flex-wrap:wrap;gap:6px 26px}#mentions p+p{margin-top:8px}
 </style>
 </head>
 <body>
@@ -244,7 +246,7 @@ svg{direction:ltr}
 
 <section class="band" id="video"><div class="in">
 <div><h2>KMS Digitals في دقيقة واحدة</h2><p>من الطلب عبر الجهاز إلى الاستلام: فيلم عن حلّنا لمحلك التجاري.</p></div>
-<div class="lecteur"><video class="film" id="film-pub" playsinline preload="none" aria-label="فيلم KMS Digitals" poster="/video/affiche-film.jpg" data-film="/video/film-ar.mp4?v=1"></video><button type="button" class="lire" aria-label="تشغيل الفيلم"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div>
+<div class="lecteur"><video class="film" id="film-pub" playsinline preload="none" aria-label="فيلم KMS Digitals" poster="/video/affiche-film.jpg" data-film="/video/film-ar.mp4?v=2"></video><button type="button" class="lire" aria-label="تشغيل الفيلم"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div>
 <div><h2>طريقة العمل</h2><p>خدماتنا وهذا الموقع مشروحة في فيديو. ويظهر النص أيضًا على الشاشة.</p></div>
 <div class="lecteur"><video class="film" id="film-kms" playsinline preload="none" aria-label="فيديو: طريقة العمل"></video><button type="button" class="lire" aria-label="تشغيل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div>
 </div></section>
@@ -297,11 +299,11 @@ svg{direction:ltr}
 
 <section class="band" id="applications"><div class="in">
 <div class="intro"><h2>تطبيقات KMS</h2><p>تطبيقاتنا مجانية، لهواتف أندرويد وللتلفاز، ويتم تحديثها عبر الإنترنت.</p>
-<div class="t">يثبّت KMS Pack تطبيقاتك واحدًا تلو الآخر</div><a class="btn nuit" href="https://vander185.github.io/kmspack.apk">تنزيل KMS Pack</a></div>
+<div class="t">يثبّت KMS Pack تطبيقاتك واحدًا تلو الآخر</div><a class="btn nuit" href="/applications/KMS-Pack.apk">تنزيل KMS Pack</a></div>
 <div>
-<article class="app"><img src="/img/kms-athan.webp" width="132" height="132" alt=""><div><h3>KMS Athan</h3><p>مواقيت الصلاة في مسجدك، والقرآن الكريم، واتجاه القبلة، والتقويم الهجري، وأدوات للشاشة الرئيسية.</p><small>هاتف أندرويد</small><a class="lien" href="https://vander185.github.io/adhan.apk">تنزيل KMS Athan</a></div></article>
-<article class="app"><img src="/img/kms-player.webp" width="132" height="132" alt=""><div><h3>KMS Player</h3><p>مشغّل لقوائمك من نوع M3U وXtream: بث مباشر وأفلام ومسلسلات ودليل البرامج. ولا يوفّر التطبيق أي قنوات.</p><small>هاتف أندرويد وأجهزة Android TV وGoogle TV</small><a class="lien" href="https://vander185.github.io/kms.apk">تنزيل KMS Player</a></div></article>
-<article class="app"><img src="/img/kms-tube.webp" width="132" height="132" alt=""><div><h3>KMS Tube وKMS TV</h3><p>مشغّل فيديو بسيط وخفيف يضم قنواتك وقوائم التشغيل الخاصة بك. تطبيق KMS Tube للهاتف، وتطبيق KMS TV للتلفاز.</p><small>مبنيان على NewPipe وSmartTube</small><a class="lien" href="https://vander185.github.io/kms/">اختر نسختك</a></div></article>
+<article class="app"><img src="/img/kms-athan.webp" width="132" height="132" alt=""><div><h3>KMS Athan</h3><p>مواقيت الصلاة في مسجدك، والقرآن الكريم، واتجاه القبلة، والتقويم الهجري، وأدوات للشاشة الرئيسية.</p><small>هاتف أندرويد</small><a class="lien" href="/applications/KMS-Athan.apk">تنزيل KMS Athan</a></div></article>
+<article class="app"><img src="/img/kms-player.webp" width="132" height="132" alt=""><div><h3>KMS Player</h3><p>مشغّل لقوائمك من نوع M3U وXtream: بث مباشر وأفلام ومسلسلات ودليل البرامج. ولا يوفّر التطبيق أي قنوات.</p><small>هاتف أندرويد وأجهزة Android TV وGoogle TV</small><a class="lien" href="/applications/KMS-Player.apk">تنزيل KMS Player</a></div></article>
+<article class="app"><img src="/img/kms-tube.webp" width="132" height="132" alt=""><div><h3>KMS Tube وKMS TV</h3><p>مشغّل فيديو بسيط وخفيف يضم قنواتك وقوائم التشغيل الخاصة بك. تطبيق KMS Tube للهاتف، وتطبيق KMS TV للتلفاز.</p><small>هاتف أندرويد وأجهزة Android TV وGoogle TV</small><span class="liens"><a class="lien" href="/applications/KMS-Tube.apk">تنزيل KMS Tube</a><a class="lien" href="/applications/KMS-TV.apk">تنزيل KMS TV</a></span></div></article>
 </div>
 </div></section>
 
@@ -334,11 +336,11 @@ svg{direction:ltr}
 
 <footer><div class="in">
 <div><img class="complet" src="/img/logo-complet.webp" alt="KMS Digitals" width="420" height="512" loading="lazy"><p>أجهزة الطلب والدفع والمواقع الإلكترونية والإعلانات والتطبيقات. بروكسل، بلجيكا.</p></div>
-<div id="mentions"><h3>الإشعار القانوني</h3><p>الناشر والمسؤول: Ahmed El Farissi، KMS Digitals، بروكسل، بلجيكا. للتواصل: <a href="mailto:contact@kmsgen.com">contact@kmsgen.com</a></p></div>
+<div id="mentions"><h3>الإشعار القانوني</h3><p>الناشر والمسؤول: Ahmed El Farissi، KMS Digitals، بروكسل، بلجيكا. للتواصل: <a href="mailto:contact@kmsgen.com">contact@kmsgen.com</a></p><p><a href="/licences.html">تراخيص التطبيقات</a></p></div>
 <div><h3>الخصوصية</h3><p>لا يستخدم هذا الموقع ملفات تعريف الارتباط ولا أدوات تتبّع. يفتح النموذج تطبيق البريد الخاص بك، ولا يُحفظ أي شيء هنا. ولا يُحفظ سوى اختيارك للغة، في متصفحك.</p></div>
 </div></footer>
 <div id="bas"><a class="btn" href="#contact">اطلب عرض سعر</a></div>
 <aside id="autre" hidden><a></a><button type="button" aria-label="إغلاق">×</button></aside>
-<script src="/site.js?v=d04c1ee7" defer></script>
+<script src="/site.js?v=7caec9e2" defer></script>
 </body>
 </html>

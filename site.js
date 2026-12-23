@@ -62,7 +62,7 @@ if(!calme)setInterval(()=>{if(document.hidden)return;d[k].classList.remove('on')
 
 // Vidéo : chargée seulement au clic
 $('#film-kms').poster=`/video/affiche-${langue}.jpg`;
-for(const z of $$('.lecteur')){const v=z.querySelector('video'),b=z.querySelector('button');b.onclick=()=>{for(const a of $$('.lecteur video'))a.pause();v.src=v.dataset.film||`/video/kms-${langue}.mp4?v=5`;v.controls=true;b.hidden=true;v.play().catch(()=>{});v.focus()};v.onclick=()=>{if(!b.hidden)b.click()};v.onplay=()=>{for(const a of $$('.lecteur video'))if(a!==v)a.pause()}}
+for(const z of $$('.lecteur')){const v=z.querySelector('video'),b=z.querySelector('button');b.onclick=()=>{for(const a of $$('.lecteur video'))a.pause();v.src=v.dataset.film||`/video/kms-${langue}.mp4?v=6`;v.controls=true;b.hidden=true;v.play().catch(()=>{});v.focus()};v.onclick=()=>{if(!b.hidden)b.click()};v.onplay=()=>{for(const a of $$('.lecteur video'))if(a!==v)a.pause()}}
 
 // Demande de devis
 const copie=async(t,ok,non)=>{try{await navigator.clipboard.writeText(t);return ok}catch{return non}};
