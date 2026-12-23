@@ -17,45 +17,158 @@
 <link rel="icon" href="img/icone.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icone.png">
 <link rel="preload" href="fonts/tenor.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/salle.webp" media="(min-width:600px)">
+<link rel="preload" as="image" href="img/salle-m.webp" media="(max-width:599px)">
 <style>
 @font-face{font-family:Tenor;src:url(fonts/tenor.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Instrument;src:url(fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Tenor;src:url(fonts/messiri-arabe.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:Instrument;src:url(fonts/plex-arabe-400.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:Instrument;src:url(fonts/plex-arabe-600.woff2) format("woff2");font-weight:600 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
-:root{color-scheme:light;--nuit:#0B1538;--roi:#1A2F7E;--or:#C9A24B;--champagne:#E6D2A2;--led:#5EE0D0;--blanc:#fff;
---metal:linear-gradient(115deg,#8A6522,#F6E7BB 28%,#C9A24B 48%,#F9EFCF 66%,#93702B)}
+:root{color-scheme:light;--nuit:#0B1538;--fond:#080F2B;--roi:#1A2F7E;--or:#C9A24B;--orf:#7C5A17;--champagne:#E6D2A2;--led:#5EE0D0;--creme:#F6F1E7;--ligne:#D9DDEA;--marge:max(5vw,20px);
+--metal:linear-gradient(180deg,#F0DAA6,#D0A856)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--blanc);color:var(--nuit);font:17px/1.6 Instrument,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.t{font-family:Tenor,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,4.6vw,52px)}h3{font-size:24px}p{margin:0;max-width:62ch}a{color:inherit}img{max-width:100%;height:auto;display:block}
-.band{padding:clamp(64px,9vw,128px) max(5vw,20px)}.in{max-width:1200px;margin:0 auto}
-.sombre{background:var(--nuit);color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:3px;background:var(--metal);color:var(--nuit);font:600 17px Instrument,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--nuit);font:17px/1.6 Instrument,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.t{font-family:Tenor,Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(37px,4.35vw,72px);line-height:1.06}h2{font-size:clamp(32px,3.9vw,56px)}h3{font-size:23px}
+p{margin:0;max-width:58ch;text-wrap:pretty}a{color:inherit}img{max-width:100%;height:auto;display:block}ul,ol{list-style:none;margin:0;padding:0}
+.in{max-width:1240px;margin:0 auto}.band{padding:clamp(68px,9vw,136px) var(--marge)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 28px;border:0;border-radius:4px;background:var(--metal);color:var(--nuit);font:600 17px/1.25 Instrument,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;transition:filter .2s}
+.btn:hover{filter:brightness(1.07)}.btn.sec{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}.btn.nuit{background:var(--nuit);color:#fff}.btn.nuit:hover{background:var(--roi);filter:none}
 .lien{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:6px;text-decoration-thickness:1px;font-weight:600}
-:focus-visible{outline:3px solid var(--led);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:3px solid #12806F;outline-offset:3px}:is(header,.hero,#video,#publicite,#contact,footer) :focus-visible{outline-color:var(--led)}
+/* images 3D : les écrans de la page sont posés dessus, en pourcentage */
+.plan{position:relative;container-type:inline-size}.plan>picture img{width:100%;height:100%;object-fit:cover;display:block}
+.pose{position:absolute;inset-inline-start:var(--x);top:var(--y);width:var(--l);height:var(--h);overflow:hidden;container-type:size;z-index:1}
+
+header{position:sticky;top:0;z-index:20;color:#fff;height:76px;margin-bottom:-76px;transition:background .25s}
+header.plein,header:has(nav.on){background:var(--fond)}
+header .in{display:flex;align-items:center;gap:clamp(12px,2.2vw,32px);height:100%;padding:0 var(--marge);max-width:none}
+.marque{font:400 25px Tenor,Georgia,serif;text-decoration:none;margin-inline-end:auto;white-space:nowrap;padding:10px 0}
+.marque b{font-weight:400;color:#E9CB88}
+nav{display:flex;gap:clamp(18px,2.2vw,32px)}nav a{text-decoration:none;font-size:16px;padding:12px 0;border-bottom:1px solid transparent}nav a:hover{border-color:var(--or)}
+#langue{font:600 16px Instrument,sans-serif;color:#fff;background:#0B1538B0;border:1px solid #8C9BD6;border-radius:4px;min-height:44px;padding:0 10px;cursor:pointer}#langue option{background:var(--nuit)}
+#menu{display:none;min-width:48px;min-height:44px;background:none;border:0;color:#fff;font:600 16px Instrument,sans-serif;cursor:pointer}
+@media(min-width:861px){#langue{order:3}}
+@media(max-width:860px){.marque{font-size:22px}header{height:68px;margin-bottom:-68px}#menu{display:block}nav{display:none;position:absolute;inset:68px 0 auto;background:var(--fond);flex-direction:column;gap:0;padding:8px var(--marge) 28px;border-bottom:1px solid var(--or)}nav.on{display:flex}nav a{font:400 27px Tenor,serif;padding:13px 0}}
+
+/* accueil */
+.hero{position:relative;background:var(--fond);color:#fff;overflow:clip}
+.hero .plan{position:absolute;top:0;left:0;width:100%;aspect-ratio:16/10}
+.hero .plan::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#080F2BF2 8%,#080F2BC4 32%,#080F2B00 56%),linear-gradient(180deg,#080F2BE6,#080F2B8C 7%,#080F2B00 13%)}
+.hero .mots{position:relative;z-index:2;height:min(62.5vw,max(100svh,54vw));padding:76px var(--marge) 0;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.hero .mots>*{pointer-events:auto;max-width:43vw}.hero .mots h1{max-width:39.4vw}
+.hero p{font-size:clamp(17px,1.35vw,21px);margin:26px 0 34px;color:#DDE4FA}.hero .mots p{max-width:min(38vw,44ch)}
+.cta{display:flex;flex-wrap:wrap;gap:14px}.hero .mots .aide{font-size:16px;margin:24px 0 0;color:#C6D0F2}
+.borne{position:absolute;inset:0;z-index:1}
+.borne .pose{--u:.36cqw}
+.ecran{--x:69.7%;--y:24%;--l:18.05%;--h:42.75%;background:#fff;color:var(--nuit);border-radius:2px}
+.vue{position:absolute;inset:0;padding:calc(var(--u)*15);display:flex;flex-direction:column;gap:calc(var(--u)*8);visibility:hidden;opacity:0;transition:opacity .25s}.vue.on{visibility:visible;opacity:1}
+.vue .t{font-size:calc(var(--u)*25)}.vue small{font-size:calc(var(--u)*15.5);line-height:1.3;color:#3F4972}
+.plats{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*8);flex:1}
+.plats button{position:relative;border:1px solid var(--ligne);border-radius:calc(var(--u)*8);background:#fff;color:inherit;font:600 calc(var(--u)*16)/1.2 Instrument,sans-serif;padding:calc(var(--u)*4);cursor:pointer;display:grid;justify-items:center;align-content:center;gap:calc(var(--u)*3)}
+.plats button:hover{border-color:var(--or);background:#FDFAF3}.plats svg{width:calc(var(--u)*62);height:calc(var(--u)*52)}.plats i{font-style:normal;font-weight:400}
+.plats b{position:absolute;top:calc(var(--u)*6);inset-inline-end:calc(var(--u)*6);min-width:1.6em;border-radius:1em;background:var(--nuit);color:#fff;line-height:1.6em}
+.vue .btn{width:100%;min-height:calc(var(--u)*50);font-size:calc(var(--u)*18);padding:0 calc(var(--u)*8)}.vue .btn[disabled]{background:#E6E9F2;color:#4F5981;cursor:default;filter:none}
+.mid{justify-content:center;align-items:center;text-align:center}.mid .t{font-size:calc(var(--u)*30)}.mid .gros{font:400 calc(var(--u)*96)/1.05 Tenor,serif}.mid #montant{font-size:calc(var(--u)*56)}
+#annuler{background:none;border:0;color:inherit;font:600 calc(var(--u)*17) Instrument,sans-serif;text-decoration:underline;cursor:pointer;min-height:calc(var(--u)*44)}
+.tpe{--x:71.4%;--y:71.3%;--l:5.33%;--h:12.65%;border:0;padding:0;background:none;color:var(--nuit);cursor:pointer;border-radius:13cqw;overflow:visible}
+.tpe span{position:absolute;left:12.3%;right:11.8%;top:9.2%;height:29.3%;display:grid;place-items:center;background:#DCE8F8;font:600 17cqw/1 Instrument,sans-serif;border-radius:3cqw;white-space:nowrap}
+.tpe::after{content:"";position:absolute;inset:-3%;border-radius:15cqw;opacity:0;transition:opacity .3s;box-shadow:0 0 0 2px var(--led),0 0 34px 6px #5EE0D0A0}
+.attend .tpe::after{opacity:1;animation:p 1s infinite alternate}@keyframes p{to{opacity:.35}}
+.ticket{--x:80%;--y:73.85%;--l:5.8%;--h:13.5%;pointer-events:none}
+.ticket div{background:#fff;color:var(--nuit);font:600 12.5cqw/1.35 Instrument,sans-serif;text-align:center;padding:12cqw 2cqw;height:92%;transform:translateY(-104%);transition:transform 1.1s steps(14);box-shadow:0 6px 14px #0007}.paye .ticket div{transform:none}
+.numeros{--x:45.35%;--y:9.3%;--l:22.1%;--h:20.95%;display:grid;grid-template-columns:1fr 1fr;color:#fff;background:#1C3596;font-family:Tenor,serif}
+.numeros>div{padding:5cqw;display:flex;flex-direction:column;gap:1cqw}.numeros span{font-size:6.6cqw;line-height:1.2;white-space:nowrap}.numeros .p{background:var(--led);color:var(--nuit)}
+#cours{display:grid;grid-template-columns:1fr 1fr;gap:1cqw 3cqw;font-size:13cqw;line-height:1.25}#cours i{font-style:normal}#prete{font-size:27cqw;line-height:1.15;transform-origin:center}
+.neuf{animation:n .7s ease-out}@keyframes n{0%{opacity:0;transform:scale(.7)}60%{opacity:1;transform:scale(1.06)}}
+[dir=rtl] .hero .plan>picture{display:block;transform:scaleX(-1)}[dir=rtl] .hero .plan::after{transform:scaleX(-1)}
+@media(min-width:600px) and (max-width:1000px){.hero .mots{height:auto;padding-bottom:16px;padding-top:120px}.hero .mots>*,.hero .mots p{max-width:min(52ch,100%)}.hero .mots h1{max-width:100%}.hero .plan{position:relative;width:1300px;left:auto;inset-inline-start:calc(100vw - 1230px)}.hero .plan::after{background:linear-gradient(#080F2B,#080F2B00 22%)}}
+@media(max-width:599px){.hero .mots{height:auto;padding:104px var(--marge) 0}.hero .mots>*,.hero .mots p,.hero .mots h1{max-width:none}.hero p{margin:18px 0 24px}.cta .btn{flex:1 1 100%}
+.hero .plan{position:relative;aspect-ratio:1170/2167;margin-top:6px}.hero .plan::after{background:linear-gradient(#080F2B,#080F2B00 11%,#080F2B00 88%,#080F2B)}
+.ecran{--x:19.9%;--y:26.25%;--l:60.2%;--h:48.95%}.tpe{--x:24.1%;--y:80.7%;--l:18.1%;--h:14.5%}.ticket{--x:54%;--y:83.4%;--l:20.6%;--h:10%}.numeros{--x:13.3%;--y:3.85%;--l:73.4%;--h:15.9%}#prete{font-size:19cqw}#cours{font-size:11cqw}.numeros>div{padding:3cqw 5cqw}}
+
+/* bornes */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end}.duo p{font-size:19px}
+.parcours{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:center;margin-top:clamp(36px,5vw,72px)}
+.cuisine{border-radius:6px;overflow:hidden;aspect-ratio:4/3}
+#bons{--x:21.5%;--y:11.7%;--l:57%;--h:40.8%;background:#E9EDF7;display:grid;grid-template-columns:repeat(2,1fr);gap:1.6cqw;padding:1.8cqw;font-size:2.5cqw;line-height:1.3}
+#bons div{background:#fff;border-radius:.8cqw;overflow:hidden}#bons strong{display:block;font:400 8cqw/1.3 Tenor,serif;padding:0 2.4cqw;background:var(--roi);color:#fff}#bons .neuf strong{background:var(--led);color:var(--nuit)}#bons ul{padding:1.8cqw 2.4cqw}#bons li{display:grid;grid-template-columns:1.1em 1fr;margin-bottom:.35em}#bons li b{color:var(--roi)}
+.etapes{counter-reset:e;display:grid;gap:26px}.etapes li{counter-increment:e;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:baseline}.etapes li::before{content:counter(e);font:400 34px/1 Tenor,serif;color:var(--orf)}.etapes h3{margin-bottom:4px}
+.parcours .btn{margin-top:34px}
+.faits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,44px);margin:clamp(48px,6vw,88px) 0 0;padding-top:32px;border-top:1px solid var(--nuit)}
+.faits dt{font:400 21px/1.3 Tenor,serif;margin-bottom:6px}.faits dd{margin:0}
+@media(max-width:1000px){.parcours{grid-template-columns:minmax(0,1fr)}.faits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr);gap:18px}.duo p{font-size:18px}}
+@media(max-width:599px){.cuisine{margin-inline:calc(var(--marge)*-1);border-radius:0;aspect-ratio:1.13}.cuisine>picture{position:absolute;inset:0 -9%}.cuisine>picture img{width:100%}#bons{--x:16.2%;--l:67.3%;font-size:2.9cqw}.faits{grid-template-columns:minmax(0,1fr);gap:18px}.parcours .btn{width:100%}.etapes{gap:20px}.etapes li{grid-template-columns:44px minmax(0,1fr)}}
+
+/* film */
+#video{background:var(--nuit);color:#fff}#video .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(28px,4.5vw,72px);align-items:center}#video p{margin-top:20px;font-size:18px;color:#D5DCF4}
+.lecteur{position:relative}#film-kms{display:block;width:100%;aspect-ratio:16/9;background:var(--fond);border-radius:6px;object-fit:cover}
+#lire{position:absolute;inset:0;margin:auto;width:clamp(72px,8vw,104px);aspect-ratio:1;border:0;border-radius:50%;background:var(--metal);color:var(--nuit);cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px #0009}#lire svg{width:50%;margin-inline-start:6%}#lire[hidden]{display:none}
+@media(max-width:860px){#video .in{grid-template-columns:minmax(0,1fr)}}
+
+/* sites web */
+#sites{background:var(--creme);overflow:clip}
+#sites .table{position:relative;height:min(70vw,1200px)}#sites .plan{position:absolute;bottom:0;left:0;width:100%;aspect-ratio:10/7;direction:ltr}
+#sites .duo{position:relative;z-index:1;padding:clamp(48px,6.2vw,104px) var(--marge) 0;max-width:calc(1240px + 10vw);margin:0 auto}
+.web{background:#fff;color:var(--nuit);line-height:1.3;border-radius:.6cqw}[dir=rtl] .web{direction:rtl}
+.ordi{--x:26.2%;--y:45.3%;--l:44.7%;--h:39.9%}.tel{--x:81.3%;--y:60.6%;--l:9.4%;--h:28.8%;border-radius:1.2vw}
+.web .barre{display:flex;gap:4cqw;align-items:center;padding:2.2cqw 5cqw;font-size:2cqw}.web .barre b{font:400 3cqw Tenor,serif;margin-inline-end:auto}
+.web .une{background:#7C1F33;color:#fff;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;height:36cqw;padding-inline-start:5cqw;overflow:hidden}
+.web .une .t{font-size:6.2cqw}.web .une span{display:inline-block;background:var(--champagne);color:var(--nuit);font-size:2.1cqw;font-weight:600;padding:1.4cqw 2.6cqw;margin-top:2.6cqw}.web .une svg{height:44cqw;width:100%}
+.web .rayon{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;padding:3cqw 5cqw;font-size:2cqw}.web .rayon div{background:#F3F5FB;padding:1cqw 1.6cqw 1.6cqw}.web .rayon svg{width:100%;height:9cqw;display:block}.web .rayon b{display:block}
+.tel .barre{padding:9cqw 8cqw 5cqw}.tel .barre b{font-size:12cqw}.tel .une{grid-template-columns:1fr;height:112cqw;padding:9cqw 8cqw 0;align-content:start}.tel .une .t{font-size:17cqw}.tel .une span{font-size:9cqw;padding:4cqw 6cqw;margin:6cqw 0 0}.tel .une svg{height:56cqw}
+.tel .rayon{font-size:8cqw;grid-template-columns:1fr;padding:6cqw 8cqw;gap:5cqw}.tel .rayon svg{height:30cqw}
+.atouts{background:#fff;padding:clamp(28px,3.4vw,48px) var(--marge)}.atouts .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:center}.atouts ul{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:14px 32px;font-size:18px;line-height:1.4}
+@media(max-width:1100px){.atouts ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#sites .table{height:auto}#sites .plan{position:relative;aspect-ratio:1;margin-top:0}#sites .plan>picture{display:block;height:100%;-webkit-mask:linear-gradient(#0000,#000 22%);mask:linear-gradient(#0000,#000 22%)}.ordi{--x:10%;--y:35.4%;--l:72.8%;--h:45.5%}.tel{--x:73.5%;--y:54%;--l:17.1%;--h:36.8%;border-radius:2.4vw}.atouts .in{grid-template-columns:minmax(0,1fr)}.atouts ul{grid-template-columns:minmax(0,1fr);gap:0}.atouts li{padding:11px 0;border-bottom:1px solid var(--ligne)}.atouts .btn{width:100%}#sites{background:linear-gradient(#E6DAC6,#E3D6C1 40%)}}
+
+/* publicité */
+#publicite{background:var(--fond);color:#fff;overflow:clip;position:relative}
+#publicite .duo{padding:clamp(64px,8vw,120px) var(--marge) clamp(28px,3vw,44px);max-width:calc(1240px + 10vw);margin:0 auto}#publicite .duo p{color:#DDE4FA}
+.facade{aspect-ratio:2400/1300;direction:ltr}.facade::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#080F2B,#080F2B00 12%,#080F2B00 86%,#080F2B)}
+.pub{container-type:size}.pub .t{line-height:1}[dir=rtl] .pub{direction:rtl}
+.tele{--x:15.35%;--y:32.3%;--l:26.2%;--h:27.3%;background:var(--nuit);color:#fff}
+.tele>div{position:absolute;inset:0;padding:7cqw;display:flex;flex-direction:column;justify-content:center;gap:3cqw;opacity:0;transition:opacity .8s}.tele>div.on{opacity:1}
+.tele .t{font-size:11cqw}.tele p{font-size:max(11px,4cqw);line-height:1.35;max-width:44cqw}.tele svg{position:absolute;right:0;top:0;height:100%;width:48%}[dir=rtl] .tele svg{right:auto;left:0}
+.tele .d2{background:#7C1F33}.tele .d3{background:#fff;color:var(--nuit)}
+.aff{--x:73.4%;--y:32.8%;--l:14.3%;--h:36.8%;background:radial-gradient(90% 60% at 50% 0,#B4475A,#7C1F33 70%);color:#fff}.aff>div{padding:9cqw}.aff .t{font-size:14.4cqw}.aff svg{position:absolute;left:0;right:0;bottom:0;width:100%}.aff p{font-size:max(11px,7cqw);line-height:1.3;margin-top:4cqw}
+.story{--x:52.5%;--y:47%;--l:12.6%;--h:46%;z-index:2;border-radius:2vw;background:var(--led);color:var(--nuit);box-shadow:0 0 0 .5vw #05070F,0 0 0 .6vw #C9A24B,0 2vw 4vw #000a}.story>div{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:10cqw}.story .t{font-size:21cqw}.story p{font-size:max(11px,9cqw);line-height:1.3}.story svg{width:100%;max-height:52cqh}
+.note{font-size:15px;color:#C6D0F2;padding:14px var(--marge) 36px;max-width:none}
+@media(max-width:760px){.facade{aspect-ratio:1170/1240;margin-bottom:78vw;container-type:normal}.facade>picture{display:block;aspect-ratio:1170/1240}.facade::after{bottom:0;background:linear-gradient(#080F2B,#080F2B00 10%,#080F2B00 90%,#080F2B)}
+.tele{--x:15.6%;--y:38.3%;--l:64.8%;--h:34.7%}.aff{--x:6%;--y:102%;--l:48%;--h:auto;aspect-ratio:5/7;box-shadow:0 0 0 5px #05070F,0 0 0 6px var(--or)}.story{--x:61%;--y:102%;--l:33%;--h:auto;aspect-ratio:9/18;border-radius:18px;box-shadow:0 0 0 5px #05070F,0 0 0 6px var(--or)}.aff p{font-size:7.4cqw}.story p{font-size:9.6cqw}}
+
+/* applications */
+#applications .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px);align-items:start}
+#applications .intro{position:sticky;top:112px}#applications .intro p{margin:22px 0 32px;font-size:18px}#applications .intro .t{font-size:24px;line-height:1.3;margin-bottom:18px;max-width:20ch}
+.app{display:grid;grid-template-columns:clamp(84px,10vw,132px) minmax(0,1fr);gap:4px clamp(18px,2.6vw,36px);padding:30px 0;border-bottom:1px solid var(--ligne)}.app:first-child{padding-top:0}.app:last-child{border:0;padding-bottom:0}
+.app img{width:100%}.app h3{font-size:30px}.app p{margin-top:6px}.app small{display:block;font-size:15px;color:#4F5981;margin:6px 0 4px}
+@media(max-width:900px){#applications .in{grid-template-columns:minmax(0,1fr)}#applications .intro{position:static}}@media(max-width:599px){#applications .intro .btn{width:100%}}
+
+/* contact */
+#contact{background:var(--nuit);color:#fff}#contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,6vw,96px);align-items:center}#contact .in>div>p{margin-top:22px;font-size:18px;color:#DDE4FA}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;background:#fff;color:var(--nuit);padding:clamp(22px,3.2vw,44px);border-radius:6px}form .l{grid-column:1/-1}form :focus-visible{outline-color:#12806F!important}
+label,legend{font-weight:600;display:block;margin-bottom:6px;padding:0}
+input,textarea{width:100%;font:17px Instrument,sans-serif;color:inherit;background:#fff;border:1px solid #6A749B;border-radius:4px;padding:13px 14px;min-height:52px}textarea{min-height:120px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}.choix{display:flex;flex-wrap:wrap;gap:10px}.choix label{margin:0;position:relative;font-weight:400}
+.choix input{position:absolute;opacity:0;inset:0;min-height:0;height:100%;cursor:pointer}.choix span{display:block;border:1px solid #6A749B;border-radius:4px;padding:11px 18px}
+.choix input:checked+span{background:var(--nuit);border-color:var(--nuit);color:#fff}.choix input:focus-visible+span{outline:3px solid #12806F;outline-offset:3px}
+.adresse{font:400 clamp(26px,3vw,38px) Tenor,serif;display:inline-block;margin:30px 0 8px;overflow-wrap:anywhere;color:#F0DAA6;text-underline-offset:8px;text-decoration-thickness:1px}
+#copier{background:none;border:0;padding:0;color:inherit;font:600 17px Instrument,sans-serif;text-decoration:underline;cursor:pointer}#retour{min-height:1.6em;margin-top:12px;font-size:16px}
+@media(max-width:860px){#contact .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){form .btn{width:100%}.choix span{padding:11px 14px}}
+
+footer{background:var(--fond);color:#D5DCF4;padding:56px var(--marge) 44px;font-size:16px}
+footer .in{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:36px 56px}footer .t{font-size:30px;color:#fff;margin-bottom:12px}footer h3{font-size:20px;color:#fff;margin-bottom:8px}
+@media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
 /* arabe, de droite à gauche */
-[dir=rtl] body{line-height:1.8}[dir=rtl] :is(h1,h2,h3,.t){line-height:1.4}[dir=rtl] .pub .t,[dir=rtl] .web .t{line-height:1.3}
-svg,.ecrans,.bas{direction:ltr}[dir=rtl] .web{direction:rtl}[dir=rtl] .tpe span,[dir=rtl] .ticket{direction:rtl}
-[dir=rtl] h1{font-size:clamp(34px,4.7vw,60px)}[dir=rtl] .tele svg{right:auto;left:0}
-[dir=rtl] .ecrans{padding:0 0 40px 5%}[dir=rtl] .ecrans::after{left:3%;right:-2%}[dir=rtl] .tel{right:auto;left:0}
-.aff .t{font-size:14.4cqi}
+[dir=rtl] body{line-height:1.8}[dir=rtl] :is(h1,h2,h3,.t){line-height:1.4}[dir=rtl] .pub .t,[dir=rtl] .web .t,[dir=rtl] .vue .t{line-height:1.3}[dir=rtl] h1{font-size:clamp(34px,3.7vw,60px)}[dir=rtl] #lire svg{margin:0 0 0 6%}
+svg{direction:ltr}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<style>
-header{position:sticky;top:0;z-index:20;background:var(--nuit);color:#fff}
-header .in{display:flex;align-items:center;gap:clamp(12px,2vw,28px);min-height:68px;padding:0 max(5vw,20px);max-width:none}
-.marque{font:400 23px Tenor,Georgia,serif;text-decoration:none;margin-inline-end:auto;white-space:nowrap;padding:10px 0}
-.marque b{font-weight:400;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{display:flex;gap:26px}@media(min-width:861px){#langue{order:3}}nav a{text-decoration:none;font-size:16px;padding:12px 0;border-bottom:1px solid transparent}nav a:hover{border-color:var(--or)}
-#langue{font:600 16px Instrument,sans-serif;color:#fff;background:var(--nuit);border:1px solid #6F81C9;border-radius:3px;min-height:44px;padding:0 10px;cursor:pointer}
-#menu{display:none;min-width:48px;min-height:44px;background:none;border:0;color:#fff;font:600 16px Instrument,sans-serif;cursor:pointer}
-@media(max-width:860px){#menu{display:block}nav{display:none;position:absolute;inset:68px 0 auto;background:var(--nuit);flex-direction:column;gap:0;padding:8px max(5vw,20px) 24px;border-bottom:1px solid var(--or)}nav.on{display:flex}nav a{font:400 25px Tenor,serif;padding:12px 0}}
-</style>
 <header><div class="in">
 <a class="marque" href="#accueil"><b>KMS</b> Digitals</a>
 <select id="langue" aria-label="Langue"><option value="fr" lang="fr">Français</option><option value="nl" lang="nl">Nederlands</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="ar" lang="ar">العربية</option></select>
@@ -63,216 +176,91 @@ nav{display:flex;gap:26px}@media(min-width:861px){#langue{order:3}}nav a{text-de
 <nav id="nav"><a href="#bornes">Bornes</a><a href="#sites">Sites web</a><a href="#publicite">Publicité</a><a href="#applications">Applications</a><a href="#contact">Contact</a></nav>
 </div></header>
 
-<style>
-.hero{position:relative;background:radial-gradient(70% 90% at 74% 38%,#2A46AE 0,var(--roi) 34%,var(--nuit) 78%);color:#fff;overflow:clip;padding:clamp(36px,5vw,72px) max(5vw,20px) 0}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;max-width:1240px}
-h1{font-size:clamp(38px,5.4vw,70px);line-height:1.05}
-.hero p{font-size:19px;margin:26px 0 34px;color:#D9E0F7;max-width:44ch}
-.hero .cta{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
-.scene{perspective:1500px;display:grid;justify-items:center;padding:10px 0 0;position:relative}
-.scene::after{content:"";position:absolute;bottom:0;left:-60vw;right:-60vw;height:150px;background:linear-gradient(#070E2700,#070E27);z-index:0}
-.borne{--ry:-15deg;position:relative;z-index:1;width:min(318px,78vw);height:680px;transform-style:preserve-3d;transform:rotateY(var(--ry));transition:transform .5s cubic-bezier(.2,.7,.2,1);margin-bottom:26px}
-.face{position:absolute;inset:0 0 14px;border-radius:20px 20px 6px 6px;background:linear-gradient(150deg,#22357F,#0C1744 45%,#081031);box-shadow:inset 0 0 0 2px #C9A24B,inset 0 0 0 7px #0A1338,inset 0 0 0 8px #8A6522;padding:20px}
-.cote{position:absolute;top:14px;bottom:26px;right:0;width:56px;transform-origin:right;transform:rotateY(-90deg);background:linear-gradient(90deg,#5B4316,#E9D49A 22%,#A67F33 55%,#4A3510);border-radius:4px}
-.cote.g{right:auto;left:0;transform-origin:left;transform:rotateY(90deg)}
-.socle{position:absolute;transform:translateZ(14px);bottom:0;left:-14px;right:-14px;height:24px;border-radius:5px;background:var(--metal);box-shadow:0 14px 26px 4px #0008}
-.ecran{height:446px;border-radius:10px;background:#fff;color:var(--nuit);overflow:hidden;position:relative;box-shadow:0 0 0 5px #05091C}
-.vue{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;gap:10px;visibility:hidden;opacity:0;transition:opacity .25s}
-.vue.on{visibility:visible;opacity:1}
-.vue .t{font-size:23px}.vue small{font-size:14px;line-height:1.35;color:#46507A}
-.plats{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:1}
-.plats button{position:relative;border:1px solid #D7DCEC;border-radius:8px;background:#fff;color:inherit;font:600 14px/1.25 Instrument,sans-serif;padding:8px 6px;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:4px}
-.plats button:hover{border-color:var(--or)}.plats svg{width:58px;height:50px}.plats i{font-style:normal;font-weight:400;font-size:14px}
-.plats b{position:absolute;top:6px;inset-inline-end:6px;min-width:24px;height:24px;border-radius:12px;background:var(--nuit);color:#fff;font-size:14px;line-height:24px}
-.vue .btn{width:100%;font-size:17px;padding:0 10px}.vue .btn[disabled]{background:#E4E7F1;color:#5A648C;cursor:default}
-.mid{justify-content:center;align-items:center;text-align:center}
-.mid .gros{font:400 88px/1 Tenor,serif}
-.bas{position:absolute;left:20px;right:20px;bottom:20px;top:490px;display:flex;align-items:center;justify-content:space-between}
-.tpe{width:104px;height:122px;border-radius:12px;border:0;padding:12px;background:linear-gradient(160deg,#2C2F3C,#0B0D16);box-shadow:0 0 0 1px #6B5421,0 8px 16px #0007;display:grid;gap:8px;cursor:pointer;color:#fff}
-.tpe span{display:block;border-radius:5px;background:#DCE8F5;color:var(--nuit);font:600 14px/40px Instrument,sans-serif;height:40px}
-.tpe svg{width:44px;height:44px;margin:auto;color:#8E97B8}
-.attend .tpe{box-shadow:0 0 0 2px var(--led),0 0 26px var(--led)}.attend .tpe svg,.paye .tpe svg{color:var(--led)}
-.attend .tpe svg{animation:p 1.1s infinite alternate}@keyframes p{to{opacity:.35}}
-.fente{width:124px;height:10px;border-radius:5px;background:#03060F;box-shadow:0 1px 0 #C9A24B;align-self:start;margin-top:18px;position:relative}
-.ticket{position:absolute;left:10px;right:10px;top:5px;height:86px;clip-path:inset(0 -4px -8px)}
-.ticket div{background:#fff;color:var(--nuit);font:600 14px/1.3 Instrument,sans-serif;text-align:center;padding:10px 4px;height:80px;transform:translateY(-104%);transition:transform 1s steps(14)}
-.paye .ticket div{transform:none}
-.carte{position:absolute;z-index:3;left:26px;bottom:-130px;width:122px;height:76px;border-radius:8px;background:var(--metal);box-shadow:0 10px 20px #0009;opacity:0;transform:rotate(-14deg);transition:.7s;pointer-events:none}
-.carte::before{content:"";position:absolute;left:14px;top:24px;width:20px;height:15px;border-radius:3px;background:#7B5B1D}
-.attend .carte{opacity:1;bottom:78px}
-.aide{position:relative;z-index:1;color:#C9D2F0;font-size:15px;text-align:center;padding-bottom:20px;margin:0!important}
-@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);gap:44px}.borne{--ry:-11deg}}
-</style>
 <main>
-<section class="hero" id="accueil"><div class="in">
-<div>
+<section class="hero" id="accueil">
+<div class="mots">
 <h1>Bornes, sites web et publicité pour votre commerce</h1>
 <p>KMS Digitals installe vos bornes de commande et de paiement, crée votre site et vos publicités, et développe ses propres applications. À Bruxelles.</p>
-<div class="cta"><a class="btn" href="#contact">Demander un devis</a><a class="lien" href="#video">Voir comment ça marche</a></div>
+<div class="cta"><a class="btn" href="#contact">Demander un devis</a><a class="btn sec" href="borne.html">Ouvrir la simulation complète</a></div>
+<p class="aide">Essayez la borne : commandez, puis payez. Démonstration, aucun paiement réel.</p>
 </div>
-<div class="scene" id="scene">
+<div class="plan">
+<picture><source media="(max-width:599px)" srcset="img/salle-m.webp"><img src="img/salle.webp" width="2016" height="1260" alt="" fetchpriority="high"></picture>
+<div class="pose numeros" aria-live="polite"><div><span>En cours</span><div id="cours"></div></div><div class="p"><span>Prête</span><div id="prete"></div></div></div>
 <div class="borne" id="borne">
-<div class="cote g"></div><div class="cote"></div><div class="socle"></div>
-<div class="face">
-<div class="ecran" aria-live="polite">
+<div class="pose ecran" aria-live="polite">
 <div class="vue on" id="v1"><div class="t">Maison Lune</div><small id="etat">Touchez un article pour l'ajouter</small><div class="plats" id="plats"></div><button class="btn" id="payer" disabled>Choisissez un article</button></div>
-<div class="vue mid" id="v2"><div class="t">Présentez votre carte</div><div class="gros" id="montant" style="font-size:52px"></div><small>Touchez le terminal sous l'écran</small><button class="lien" id="annuler" style="background:none;border:0;color:inherit;font:600 16px Instrument;cursor:pointer;text-decoration:underline">Annuler</button></div>
+<div class="vue mid" id="v2"><div class="t">Présentez votre carte</div><div class="gros" id="montant"></div><small>Touchez le terminal sous l'écran</small><button id="annuler">Annuler</button></div>
 <div class="vue mid" id="v3"><div class="t">Paiement accepté</div><small>Votre numéro</small><div class="gros">42</div><small>Prenez votre ticket</small><button class="btn" id="encore">Nouvelle commande</button></div>
 </div>
-<div class="bas">
-<button class="tpe" id="tpe" aria-label="Terminal de paiement : payer sans contact"><span id="tpeT">KMS</span><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M12 17q4 5 0 10M19 13q8 9 0 18M26 9q12 13 0 26"/></svg></button>
-<div class="fente"><div class="ticket"><div>Maison Lune<br>Numéro 42<br><span id="tk"></span></div></div></div>
+<button class="pose tpe" id="tpe" aria-label="Terminal de paiement : payer sans contact"><span id="tpeT">KMS</span></button>
+<div class="pose ticket"><div>Maison Lune<br>Numéro 42<br><span id="tk"></span></div></div>
 </div>
 </div>
-<div class="carte"></div>
+</section>
+
+<section class="band" id="bornes"><div class="in">
+<div class="duo"><h2>Vos clients commandent et paient à la borne</h2><p>Pour un snack, un restaurant ou une boutique : l'écran présente votre carte, prend la commande et encaisse. Votre équipe se concentre sur la préparation et l'accueil.</p></div>
+<div class="parcours">
+<div class="plan cuisine"><picture><img src="img/cuisine.webp" width="1440" height="1080" alt="" loading="lazy"></picture><div class="pose" id="bons"></div></div>
+<div><ol class="etapes">
+<li><div><h3>À la borne</h3><p>Le client compose, paie et prend son numéro.</p></div></li>
+<li><div><h3>En cuisine</h3><p>La commande s'affiche aussitôt, avec tous les détails.</p></div></li>
+<li><div><h3>Dans la salle</h3><p>Le numéro passe en « Prête » : le client vient chercher sa commande.</p></div></li>
+</ol><a class="btn nuit" href="borne.html">Lancer la simulation</a></div>
 </div>
-<p class="aide">Essayez la borne : commandez, puis payez. Démonstration, aucun paiement réel.</p>
-<a class="btn" href="borne.html" style="position:relative;z-index:1;margin-bottom:34px">Ouvrir la simulation complète</a>
-</div>
+<dl class="faits">
+<div><dt>Paiement</dt><dd>Bancontact, cartes de débit et de crédit, sans contact avec la carte ou le téléphone.</dd></div>
+<div><dt>Votre carte</dt><dd>Photos, prix, menus et suppléments à votre image. Vous les modifiez vous-même.</dd></div>
+<div><dt>Installation</dt><dd>Nous posons la borne, relions les écrans et testons le paiement avec vous.</dd></div>
+<div><dt>Prise en main</dt><dd>Nous montrons à votre équipe comment changer un prix ou une photo.</dd></div>
+</dl>
 </div></section>
 
-<style>
-#video{background:var(--nuit);color:#fff;padding-top:clamp(40px,6vw,80px)}
-#video .deux p{color:#D5DCF4}.lecteur{position:relative;margin-top:clamp(26px,4vw,48px)}#lire{position:absolute;inset:0;margin:auto;width:clamp(68px,9vw,104px);height:clamp(68px,9vw,104px);border:0;border-radius:50%;background:var(--metal);color:var(--nuit);cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px #0009}#lire svg{width:52%}#lire[hidden]{display:none}
-#film-kms{display:block;width:100%;aspect-ratio:16/9;background:#070E27;border-radius:4px;box-shadow:0 0 0 1px var(--or)}
-</style>
 <section class="band" id="video"><div class="in">
-<div class="deux" style="align-items:end"><h2>Comment ça marche</h2><p>Nos services et ce site, expliqués en vidéo. Le texte s'affiche aussi à l'écran.</p></div>
+<div><h2>Comment ça marche</h2><p>Nos services et ce site, expliqués en vidéo. Le texte s'affiche aussi à l'écran.</p></div>
 <div class="lecteur"><video id="film-kms" playsinline preload="none" aria-label="Vidéo : comment ça marche"></video><button type="button" id="lire" aria-label="Lire la vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div>
 </div></section>
 
-<style>
-.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
-.deux>div>p{margin-top:22px;font-size:18px}
-dl{margin:0;border-top:1px solid var(--nuit)}dl div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 24px;padding:18px 0;border-bottom:1px solid #CBD1E4}dt{font:400 20px/1.3 Tenor,serif}dd{margin:0}
-.trajet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(48px,7vw,88px);background:var(--nuit);color:#fff;border-radius:4px}
-.trajet figure{margin:0;padding:34px clamp(16px,3vw,36px);display:grid;gap:22px;align-content:end;position:relative}
-.trajet figure+figure{border-inline-start:1px solid #33427F}
-.essai{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;background:var(--champagne);border-radius:4px;margin-top:20px;padding:28px clamp(16px,3vw,36px)}.essai>div{flex:1 1 340px}.essai h3{font-size:28px;margin-bottom:8px}.essai .btn{background:var(--nuit);color:#fff}
-.trajet svg{width:100%;height:auto;max-height:230px}.trajet figcaption{color:#D5DCF4}.trajet figcaption b{display:block;font:400 22px/1.3 Tenor,serif;color:#fff}
-ol{list-style:none;padding:0;margin:clamp(48px,7vw,88px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:e}
-ol li{counter-increment:e;border-top:3px solid var(--or);padding-top:18px}ol li::before{content:counter(e);font:400 44px/1 Tenor,serif;display:block;margin-bottom:14px}ol h3{margin-bottom:8px}
-@media(max-width:860px){.deux{grid-template-columns:minmax(0,1fr)}ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.trajet{grid-template-columns:minmax(0,1fr)}.trajet figure+figure{border-inline-start:0;border-top:1px solid #33427F}dl div{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){ol{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="bornes"><div class="in">
-<div class="deux">
-<div><h2>Vos clients commandent et paient à la borne</h2><p>Pour un snack, un restaurant ou une boutique : l'écran présente votre carte, prend la commande et encaisse. Votre équipe se concentre sur la préparation et l'accueil.</p></div>
-<dl>
-<div><dt>Paiement</dt><dd>Bancontact, cartes de débit et de crédit, sans contact avec la carte ou le téléphone.</dd></div>
-<div><dt>Votre carte</dt><dd>Photos, prix, menus et suppléments à votre image. Vous les modifiez vous-même.</dd></div>
-<div><dt>Files d'attente</dt><dd>Un numéro par client, affiché sur un écran dans la salle.</dd></div>
-<div><dt>Installation</dt><dd>Nous posons la borne, relions les écrans et testons le paiement avec vous.</dd></div>
-</dl>
-</div>
-<div class="trajet">
-<figure><svg viewBox="0 0 240 200" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1" y2="1"><stop stop-color="#F6E7BB"/><stop offset=".5" stop-color="#C9A24B"/><stop offset="1" stop-color="#8A6522"/></linearGradient></defs><path d="M78 186h84l8 10H70z" fill="url(#g)"/><rect x="84" y="6" width="72" height="180" rx="8" fill="#1A2F7E" stroke="url(#g)" stroke-width="3"/><rect x="92" y="16" width="56" height="104" rx="3" fill="#fff"/><text x="120" y="62" font-family="Tenor" font-size="30" text-anchor="middle" fill="#0B1538">42</text><path d="M108 84l8 8 16-17" fill="none" stroke="#12806F" stroke-width="5"/><rect x="94" y="132" width="24" height="32" rx="4" fill="#0A0D18" stroke="#5EE0D0" stroke-width="2"/><rect x="126" y="134" width="22" height="3" fill="#03060F"/><rect x="129" y="136" width="16" height="22" fill="#fff"/></svg><figcaption><b>À la borne</b>Le client compose, paie et prend son numéro.</figcaption></figure>
-<figure><svg viewBox="0 0 240 200" aria-hidden="true"><rect x="16" y="34" width="208" height="128" rx="8" fill="#05091C" stroke="url(#g)" stroke-width="3"/><rect x="28" y="46" width="56" height="104" rx="3" fill="#fff"/><rect x="92" y="46" width="56" height="104" rx="3" fill="#fff"/><rect x="156" y="46" width="56" height="104" rx="3" fill="#E6D2A2"/><g font-family="Tenor" font-size="22" fill="#0B1538"><text x="34" y="70">40</text><text x="98" y="70">41</text><text x="162" y="70">42</text></g><g stroke="#0B1538" stroke-width="3" opacity=".55"><path d="M35 84h40M35 96h30M35 108h36M99 84h34M99 96h40M163 84h40M163 96h28M163 108h34M163 120h22"/></g><path d="M100 162h40l6 20H94z" fill="url(#g)"/></svg><figcaption><b>En cuisine</b>La commande s'affiche aussitôt, avec tous les détails.</figcaption></figure>
-<figure><svg viewBox="0 0 240 200" aria-hidden="true"><path d="M70 0v26M170 0v26" stroke="url(#g)" stroke-width="4"/><rect x="10" y="26" width="220" height="130" rx="6" fill="#1A2F7E" stroke="url(#g)" stroke-width="3"/><rect x="118" y="29" width="109" height="124" fill="#5EE0D0"/><g font-family="Tenor" fill="#fff"><text x="26" y="56" font-size="15">En cours</text><text x="26" y="96" font-size="30">43</text><text x="26" y="134" font-size="30">44</text></g><g font-family="Tenor" fill="#0B1538"><text x="132" y="56" font-size="15">Prête</text><text x="130" y="126" font-size="72">42</text></g></svg><figcaption><b>Dans la salle</b>Le numéro passe en « Prête » : le client vient chercher sa commande.</figcaption></figure>
-</div>
-<div class="essai"><div><h3>Essayez le parcours complet</h3><p>Commandez, payez, puis suivez votre numéro en cuisine et dans la salle. Mettez le nom de votre commerce, changez une couleur ou un prix.</p></div><a class="btn" href="borne.html">Lancer la simulation</a></div>
-<ol>
-<li><h3>Visite</h3><p>Nous regardons l'emplacement, vos habitudes et vos besoins.</p></li>
-<li><h3>Préparation</h3><p>Votre logo, votre carte et vos prix sont mis en place dans la borne.</p></li>
-<li><h3>Installation</h3><p>Borne, écrans et terminal sont posés et essayés sur place.</p></li>
-<li><h3>Prise en main</h3><p>Nous montrons à votre équipe comment changer un prix ou une photo.</p></li>
-</ol>
-</div></section>
-
-<style>
-#sites{background:var(--roi);color:#fff;overflow:clip}
-#sites .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(36px,6vw,80px);align-items:center}
-.ecrans{position:relative;padding:0 5% 40px 0}
-.ordi{border-radius:14px;background:#05091C;padding:12px;box-shadow:0 0 0 1px #6F81C9,0 36px 60px -20px #0009}
-.ecrans::after{content:"";position:absolute;left:-2%;right:3%;bottom:26px;height:15px;border-radius:2px 2px 14px 14px;background:linear-gradient(#E9ECF6,#8F9ABF)}
-.tel{position:absolute;right:0;bottom:0;width:23%;border-radius:20px;background:#05091C;padding:5px;box-shadow:0 0 0 1px #C9A24B,0 20px 40px #000a;z-index:1}
-.web{container-type:inline-size;border-radius:5px;overflow:hidden;background:#fff;color:var(--nuit);line-height:1.3}
-.ordi .web{aspect-ratio:16/10}.tel .web{aspect-ratio:9/18;border-radius:16px}
-.web .barre{display:flex;gap:4cqi;align-items:center;padding:2.2cqi 5cqi;font-size:2cqi}.web .barre b{font:400 3cqi Tenor,serif;margin-inline-end:auto}
-.web .une{background:#7C1F33;color:#fff;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;height:35cqi;padding-inline-start:5cqi;overflow:hidden}
-.web .une .t{font-size:6.2cqi}.web .une span{display:inline-block;background:var(--champagne);color:var(--nuit);font-size:2.1cqi;font-weight:600;padding:1.4cqi 2.6cqi;margin-top:2.6cqi}.web .une svg{height:44cqi;width:100%}
-.web .rayon{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqi;padding:3cqi 5cqi;font-size:2cqi}.web .rayon div{background:#F3F5FB;padding:1cqi 1.6cqi 1.6cqi}.web .rayon svg{width:100%;height:9cqi;display:block}.web .rayon b{display:block}
-.tel .barre{padding:9cqi 8cqi 5cqi}.tel .barre b{font-size:12cqi}
-.tel .une{grid-template-columns:1fr;height:112cqi;padding:9cqi 8cqi 0;align-content:start}.tel .une .t{font-size:17cqi}.tel .une span{font-size:9cqi;padding:4cqi 6cqi;margin:6cqi 0 0}.tel .une svg{height:56cqi}
-.tel .rayon{font-size:8cqi;grid-template-columns:1fr;padding:6cqi 8cqi;gap:5cqi}.tel .rayon svg{height:30cqi}
-#sites p{margin-top:22px;color:#DCE3FA}#sites ul{list-style:none;padding:0;margin:26px 0;border-top:1px solid #5A6EBF}#sites li{padding:12px 0;border-bottom:1px solid #5A6EBF}
-@media(max-width:860px){#sites .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="sites"><div class="in">
-<div class="ecrans" role="img" aria-label="Exemple de site pour un café, sur ordinateur et sur téléphone">
-<div class="ordi"><div class="web"><div class="barre"><b>Maison Lune</b><span>La carte</span><span>Commander</span><span>Nous trouver</span></div>
+<section id="sites">
+<div class="table">
+<div class="duo"><h2>Un site qui travaille pour vous</h2><p>Un site pour vous présenter, ou une boutique complète où vos clients commandent. Il peut être relié à votre borne et à vos écrans.</p></div>
+<div class="plan" role="img" aria-label="Exemple de site pour un café, sur ordinateur et sur téléphone">
+<picture><source media="(max-width:760px)" srcset="img/table-m.webp"><img src="img/table.webp" width="1840" height="1288" alt="" loading="lazy"></picture>
+<div class="pose web ordi"><div class="barre"><b>Maison Lune</b><span>La carte</span><span>Commander</span><span>Nous trouver</span></div>
 <div class="une"><div><div class="t">Le bon café du matin</div><span>Commander en ligne</span></div><svg viewBox="0 0 200 190" aria-hidden="true"><circle cx="108" cy="100" r="92" fill="#96293F"/><path d="M12 146Q-2 44 104 40t96 100q-10 26-34 14-20-8-22-26-6-20-40-20t-44 22q-4 18-22 26-22 8-26-10z" fill="#D88A35"/><path d="M48 66l26 44M84 44l8 64M128 44l-8 64M166 66l-28 46" stroke="#9C551A" stroke-width="7" stroke-linecap="round"/><path d="M26 108Q40 58 100 52" fill="none" stroke="#F2BE74" stroke-width="7" stroke-linecap="round"/></svg></div>
-<div class="rayon" data-n="4"></div></div></div>
-<div class="tel"><div class="web"><div class="barre"><b>Maison Lune</b></div><div class="une"><div><div class="t">Le bon café du matin</div><span>Commander</span></div><svg viewBox="0 0 200 190" aria-hidden="true"><circle cx="108" cy="100" r="92" fill="#96293F"/><path d="M12 146Q-2 44 104 40t96 100q-10 26-34 14-20-8-22-26-6-20-40-20t-44 22q-4 18-22 26-22 8-26-10z" fill="#D88A35"/><path d="M48 66l26 44M84 44l8 64M128 44l-8 64M166 66l-28 46" stroke="#9C551A" stroke-width="7" stroke-linecap="round"/><path d="M26 108Q40 58 100 52" fill="none" stroke="#F2BE74" stroke-width="7" stroke-linecap="round"/></svg></div><div class="rayon" data-n="1"></div></div></div>
+<div class="rayon" data-n="4"></div></div>
+<div class="pose web tel"><div class="barre"><b>Maison Lune</b></div><div class="une"><div><div class="t">Le bon café du matin</div><span>Commander</span></div><svg viewBox="0 0 200 190" aria-hidden="true"><circle cx="108" cy="100" r="92" fill="#96293F"/><path d="M12 146Q-2 44 104 40t96 100q-10 26-34 14-20-8-22-26-6-20-40-20t-44 22q-4 18-22 26-22 8-26-10z" fill="#D88A35"/><path d="M48 66l26 44M84 44l8 64M128 44l-8 64M166 66l-28 46" stroke="#9C551A" stroke-width="7" stroke-linecap="round"/><path d="M26 108Q40 58 100 52" fill="none" stroke="#F2BE74" stroke-width="7" stroke-linecap="round"/></svg></div><div class="rayon" data-n="1"></div></div>
 </div>
-<div><h2>Un site qui travaille pour vous</h2>
-<p>Un site pour vous présenter, ou une boutique complète où vos clients commandent. Il peut être relié à votre borne et à vos écrans.</p>
-<ul><li>Commande et paiement en ligne</li><li>Une ou plusieurs langues</li><li>Prix, photos et textes que vous modifiez vous-même</li><li>Aussi soigné sur téléphone que sur ordinateur</li></ul>
-<a class="lien" href="#contact">Demander un devis pour un site</a></div>
-</div></section>
+</div>
+<div class="atouts"><div class="in"><ul><li>Commande et paiement en ligne</li><li>Une ou plusieurs langues</li><li>Prix, photos et textes que vous modifiez vous-même</li><li>Aussi soigné sur téléphone que sur ordinateur</li></ul><a class="btn nuit" href="#contact">Demander un devis pour un site</a></div></div>
+</section>
 
-<style>
-#publicite{background:var(--champagne);overflow:clip}
-#publicite .haut{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end}#publicite .haut p{font-size:18px}
-.vitrine{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr) minmax(0,.74fr);gap:clamp(14px,2.4vw,32px);align-items:end;margin-top:clamp(36px,5vw,64px)}
-.vitrine figure{margin:0;display:grid;gap:14px}.vitrine figcaption{font-size:16px}
-.pub{position:relative;overflow:hidden;container-type:inline-size;box-shadow:0 26px 40px -18px #4a3510aa}
-.pub .t{line-height:1}
-.tele{aspect-ratio:16/9;background:var(--nuit);color:#fff;border:clamp(5px,.8vw,10px) solid #05091C;border-radius:6px}
-.tele>div{position:absolute;inset:0;padding:7cqi;display:flex;flex-direction:column;justify-content:center;gap:3cqi;opacity:0;transition:opacity .8s}.tele>div.on{opacity:1}
-.tele .t{font-size:11cqi}.tele p{font-size:max(13px,3.6cqi);line-height:1.35}
-.tele svg{position:absolute;right:0;top:0;height:100%;width:48%}
-.tele .d2{background:#7C1F33}.tele .d3{background:#fff;color:var(--nuit)}
-.aff{aspect-ratio:5/7;background:#7C1F33;color:#fff}.aff>div{padding:9cqi}.aff svg{position:absolute;left:0;right:0;bottom:0;width:100%}.aff p{font-size:max(13px,7cqi);line-height:1.3;margin-top:5cqi}
-.story{aspect-ratio:9/17;border-radius:18px;border:5px solid #05091C;background:var(--led);color:var(--nuit)}.story>div{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:10cqi}.story .t{font-size:21cqi}.story p{font-size:max(13px,9cqi);line-height:1.3}.story svg{width:100%}
-.note{font-size:15px;margin-top:28px}
-@media(max-width:860px){#publicite .haut{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.vitrine{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.vitrine figure:first-child{grid-column:1/-1}}
-</style>
-<section class="band" id="publicite"><div class="in">
-<div class="haut"><h2>La même image, de la vitrine au téléphone</h2><p>Nous créons vos vidéos pour écran, vos affiches, vos menus et vos visuels pour les réseaux sociaux. Partout la même identité : on vous reconnaît tout de suite.</p></div>
-<div class="vitrine">
-<figure><div class="pub tele" id="tele">
-<div class="on"><div class="t">Café du<br>matin</div><p>Servi dès 7 h, tous les jours</p><svg viewBox="4 0 212 220"><circle cx="120" cy="110" r="88" fill="#1A2F7E"/><ellipse cx="112" cy="168" rx="78" ry="14" fill="#C9A24B"/><path d="M58 84h108q0 76-54 78-54-2-54-78z" fill="#fff"/><path d="M112 84h54q0 76-54 78 26-20 0-78z" fill="#D9DFF0"/><ellipse cx="112" cy="84" rx="54" ry="13" fill="#6B3D22"/><path d="M165 96q32-4 24 22-8 20-36 16" fill="none" stroke="#fff" stroke-width="10"/><path d="M94 62q-10-14 0-26t0-24M124 60q-10-14 0-26t0-24" fill="none" stroke="#E6D2A2" stroke-width="5" stroke-linecap="round"/></svg></div>
+<section id="publicite">
+<div class="duo"><h2>La même image, de la vitrine au téléphone</h2><p>Nous créons vos vidéos pour écran, vos affiches, vos menus et vos visuels pour les réseaux sociaux. Partout la même identité : on vous reconnaît tout de suite.</p></div>
+<div class="plan facade">
+<picture><source media="(max-width:760px)" srcset="img/vitrine-m.webp"><img src="img/vitrine.webp" width="2040" height="1105" alt="" loading="lazy"></picture>
+<div class="pose pub tele" id="tele"><div class="on"><div class="t">Café du<br>matin</div><p>Servi dès 7 h, tous les jours</p><svg viewBox="4 0 212 220"><circle cx="120" cy="110" r="88" fill="#1A2F7E"/><ellipse cx="112" cy="168" rx="78" ry="14" fill="#C9A24B"/><path d="M58 84h108q0 76-54 78-54-2-54-78z" fill="#fff"/><path d="M112 84h54q0 76-54 78 26-20 0-78z" fill="#D9DFF0"/><ellipse cx="112" cy="84" rx="54" ry="13" fill="#6B3D22"/><path d="M165 96q32-4 24 22-8 20-36 16" fill="none" stroke="#fff" stroke-width="10"/><path d="M94 62q-10-14 0-26t0-24M124 60q-10-14 0-26t0-24" fill="none" stroke="#E6D2A2" stroke-width="5" stroke-linecap="round"/></svg></div>
 <div class="d2"><div class="t">Croissant<br>+ café</div><p>La formule du matin</p><svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><path d="M20 150Q30 60 112 56t84 92q-20 18-34 0-6-44-52-42t-52 46q-16 18-38-2z" fill="#D88A35"/><path d="M58 90l22 34M92 60l6 46M136 62l-10 46M172 94l-26 30" stroke="#9C551A" stroke-width="7" stroke-linecap="round"/><path d="M34 116Q54 66 112 64" fill="none" stroke="#F2BE74" stroke-width="7" stroke-linecap="round"/></svg></div>
 <div class="d3"><div class="t">Commandez<br>à la borne</div><p>Payez, prenez votre numéro, c'est prêt</p></div>
-</div><figcaption>Vidéo pour l'écran du magasin</figcaption></figure>
-<figure><div class="pub aff"><div><div class="t">Croissant pur beurre</div><p>Cuit ici, chaque matin</p></div><svg viewBox="0 0 200 130"><path d="M-6 132Q0 34 100 28t106 104h-46q-6-42-60-42t-58 42z" fill="#D88A35"/><path d="M36 62l24 36M78 34l6 48M126 34l-8 48M166 64l-26 36" stroke="#9C551A" stroke-width="7" stroke-linecap="round"/><path d="M12 92Q34 40 100 37" fill="none" stroke="#F2BE74" stroke-width="7" stroke-linecap="round"/></svg></div><figcaption>Affiche</figcaption></figure>
-<figure><div class="pub story"><div><div class="t">Jus pressé</div><svg viewBox="0 0 120 130"><path d="M26 26h68l-9 100H35z" fill="#fff" opacity=".6"/><path d="M30 50h60l-7 72H37z" fill="#F28C28"/><path d="M60 50h30l-7 72H60z" fill="#D9701A"/><circle cx="92" cy="28" r="22" fill="#F7A93B" stroke="#fff" stroke-width="4"/><path d="M92 10v36M74 28h36" stroke="#fff" stroke-width="3"/><path d="M50 60L64 4" stroke="#0B1538" stroke-width="5"/></svg><p>À emporter, cet été</p></div></div><figcaption>Story</figcaption></figure>
+</div>
+<div class="pose pub aff"><div><div class="t">Croissant pur beurre</div><p>Cuit ici, chaque matin</p></div><svg viewBox="0 0 200 130"><path d="M-6 132Q0 34 100 28t106 104h-46q-6-42-60-42t-58 42z" fill="#D88A35"/><path d="M36 62l24 36M78 34l6 48M126 34l-8 48M166 64l-26 36" stroke="#9C551A" stroke-width="7" stroke-linecap="round"/><path d="M12 92Q34 40 100 37" fill="none" stroke="#F2BE74" stroke-width="7" stroke-linecap="round"/></svg></div>
+<div class="pose pub story"><div><div class="t">Jus pressé</div><svg viewBox="0 0 120 130"><path d="M26 26h68l-9 100H35z" fill="#fff" opacity=".6"/><path d="M30 50h60l-7 72H37z" fill="#F28C28"/><path d="M60 50h30l-7 72H60z" fill="#D9701A"/><circle cx="92" cy="28" r="22" fill="#F7A93B" stroke="#fff" stroke-width="4"/><path d="M92 10v36M74 28h36" stroke="#fff" stroke-width="3"/><path d="M50 60L64 4" stroke="#0B1538" stroke-width="5"/></svg><p>À emporter, cet été</p></div></div>
 </div>
 <p class="note">Maison Lune est une enseigne imaginée pour ce site.</p>
-</div></section>
+</section>
 
-<style>
-.apps{margin-top:clamp(36px,5vw,60px);border-top:1px solid #3A4A88}
-.app{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:clamp(18px,3vw,40px);align-items:center;padding:24px 0;border-bottom:1px solid #3A4A88}
-.app h3{font-size:30px}.app p{color:#D5DCF4;margin-top:6px}.app small{display:block;font-size:15px;color:#AEB9E0;margin-top:6px}
-.pack{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;margin-top:40px}
-@media(max-width:640px){.app{grid-template-columns:76px minmax(0,1fr)}.app .lien{grid-column:2}}
-</style>
-<section class="band sombre" id="applications"><div class="in">
-<div class="deux" style="align-items:end"><h2>Les applications KMS</h2><p>Nos applications sont gratuites, pour téléphone Android et pour la télé. Elles se mettent à jour en ligne.</p></div>
-<div class="apps" id="apps">
-<article class="app"><img src="img/kms-athan.webp" width="112" height="112" alt=""><div><h3>KMS Athan</h3><p>Les horaires de prière de votre mosquée, le Coran, la Qibla, le calendrier islamique et des widgets.</p><small>Téléphone Android</small></div><a class="lien" href="https://vander185.github.io/adhan.apk">Télécharger KMS Athan</a></article>
-<article class="app"><img src="img/kms-player.webp" width="112" height="112" alt=""><div><h3>KMS Player</h3><p>Un lecteur pour vos listes M3U et Xtream : direct, films, séries et guide TV. Il ne fournit aucune chaîne.</p><small>Téléphone Android, Android TV et Google TV</small></div><a class="lien" href="https://vander185.github.io/kms.apk">Télécharger KMS Player</a></article>
-<article class="app"><img src="img/kms-tube.webp" width="112" height="112" alt=""><div><h3>KMS Tube et KMS TV</h3><p>Un lecteur vidéo simple et léger, avec vos chaînes et vos playlists. KMS Tube sur le téléphone, KMS TV sur la télé.</p><small>Basées sur NewPipe et SmartTube</small></div><a class="lien" href="https://vander185.github.io/kms/">Choisir sa version</a></article>
+<section class="band" id="applications"><div class="in">
+<div class="intro"><h2>Les applications KMS</h2><p>Nos applications sont gratuites, pour téléphone Android et pour la télé. Elles se mettent à jour en ligne.</p>
+<div class="t">KMS Pack installe vos applis l'une après l'autre</div><a class="btn nuit" href="https://vander185.github.io/kmspack.apk">Télécharger KMS Pack</a></div>
+<div>
+<article class="app"><img src="img/kms-athan.webp" width="132" height="132" alt=""><div><h3>KMS Athan</h3><p>Les horaires de prière de votre mosquée, le Coran, la Qibla, le calendrier islamique et des widgets.</p><small>Téléphone Android</small><a class="lien" href="https://vander185.github.io/adhan.apk">Télécharger KMS Athan</a></div></article>
+<article class="app"><img src="img/kms-player.webp" width="132" height="132" alt=""><div><h3>KMS Player</h3><p>Un lecteur pour vos listes M3U et Xtream : direct, films, séries et guide TV. Il ne fournit aucune chaîne.</p><small>Téléphone Android, Android TV et Google TV</small><a class="lien" href="https://vander185.github.io/kms.apk">Télécharger KMS Player</a></div></article>
+<article class="app"><img src="img/kms-tube.webp" width="132" height="132" alt=""><div><h3>KMS Tube et KMS TV</h3><p>Un lecteur vidéo simple et léger, avec vos chaînes et vos playlists. KMS Tube sur le téléphone, KMS TV sur la télé.</p><small>Basées sur NewPipe et SmartTube</small><a class="lien" href="https://vander185.github.io/kms/">Choisir sa version</a></div></article>
 </div>
-<div class="pack"><p class="t" style="font-size:26px;max-width:26ch">KMS Pack installe vos applis l'une après l'autre</p><a class="btn" href="https://vander185.github.io/kmspack.apk">Télécharger KMS Pack</a></div>
 </div></section>
 
-<style>
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}form .l{grid-column:1/-1}
-label,legend{font-weight:600;display:block;margin-bottom:6px;padding:0}
-input,textarea{width:100%;font:17px Instrument,sans-serif;color:inherit;background:#fff;border:1px solid #6A749B;border-radius:3px;padding:13px 14px;min-height:50px}textarea{min-height:130px;resize:vertical}
-fieldset{border:0;padding:0;margin:0}.choix{display:flex;flex-wrap:wrap;gap:10px}.choix label{margin:0;position:relative;font-weight:400}
-.choix input{position:absolute;opacity:0;inset:0;min-height:0;height:100%;cursor:pointer}.choix span{display:block;border:1px solid #6A749B;border-radius:3px;padding:11px 18px}
-.choix input:checked+span{background:var(--nuit);border-color:var(--nuit);color:#fff}.choix input:focus-visible+span{outline:3px solid #12806F;outline-offset:3px}
-.adresse{font:400 clamp(24px,3vw,34px) Tenor,serif;display:inline-block;margin:26px 0 8px;overflow-wrap:anywhere}
-#copier{background:none;border:0;padding:0;color:inherit;font:600 17px Instrument,sans-serif;text-decoration:underline;cursor:pointer}
-#retour{min-height:1.6em}
-</style>
-<section class="band" id="contact"><div class="in deux">
+<section class="band" id="contact"><div class="in">
 <div><h2>Parlons de votre commerce</h2><p>Dites-nous ce que vous vendez et ce que vous voulez améliorer. Nous vous répondons par e-mail avec une proposition et un prix.</p>
 <a class="adresse" href="mailto:contact@kmsgen.com">contact@kmsgen.com</a><br><button class="lien" id="copier" type="button">Copier l'adresse</button></div>
 <form id="devis">
@@ -281,16 +269,11 @@ fieldset{border:0;padding:0;margin:0}.choix{display:flex;flex-wrap:wrap;gap:10px
 <fieldset class="l"><legend>Votre projet</legend><div class="choix">
 <label><input type="checkbox" id="p1" value="Borne"><span>Borne</span></label><label><input type="checkbox" id="p2" value="Site web"><span>Site web</span></label><label><input type="checkbox" id="p3" value="Publicité"><span>Publicité</span></label><label><input type="checkbox" id="p4" value="Autre"><span>Autre</span></label></div></fieldset>
 <div class="l"><label for="f-message">Votre message</label><textarea id="f-message" name="message" required></textarea></div>
-<div class="l"><button class="btn" type="submit">Préparer l'e-mail</button><p id="retour" role="status" style="margin-top:12px;font-size:16px">Votre messagerie s'ouvre avec le message déjà écrit.</p></div>
+<div class="l"><button class="btn nuit" type="submit">Préparer l'e-mail</button><p id="retour" role="status">Votre messagerie s'ouvre avec le message déjà écrit.</p></div>
 </form>
 </div></section>
 </main>
 
-<style>
-footer{background:var(--nuit);color:#D5DCF4;padding:56px max(5vw,20px) 40px;font-size:16px}
-footer .in{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:36px 56px}footer .t{font-size:30px;color:#fff;margin-bottom:12px}footer h3{font-size:20px;color:#fff;margin-bottom:8px}
-@media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
-</style>
 <footer><div class="in">
 <div><div class="t">KMS Digitals</div><p>Bornes, sites web, publicité et applications. Bruxelles, Belgique.</p></div>
 <div id="mentions"><h3>Mentions légales</h3><p>Éditeur et responsable : Ahmed El Farissi, KMS Digitals, Bruxelles, Belgique. Contact : <a href="mailto:contact@kmsgen.com">contact@kmsgen.com</a></p></div>
@@ -303,13 +286,16 @@ footer .in{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,
 const $=s=>document.querySelector(s);
 // Langues : le français de la page sert de clé, langues.js donne les traductions
 let langue='fr';
-const tr=s=>langue==='fr'?s:LANGUES[langue][s]??s;
+const tr=s=>langue==='fr'?s.replace(/ ([:;?!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0'):LANGUES[langue][s]??s;
 const dire=(e,s)=>{e.dataset.fr=s;e.textContent=tr(s)};
 const eur=n=>{const v=n.toFixed(2),f=v.replace('.',',');return{fr:f+'\u00a0€',es:f+'\u00a0€',en:'€'+v,nl:'€\u00a0'+f,ar:'\u2066'+f+'\u00a0€\u2069'}[langue]};
 // Menu du téléphone
 const nav=$('#nav'),menu=$('#menu'),ouvre=o=>{nav.classList.toggle('on',o);menu.setAttribute('aria-expanded',o);dire(menu,o?'Fermer':'Menu')};
 menu.onclick=()=>ouvre(!nav.classList.contains('on'));nav.onclick=()=>ouvre(false);
 addEventListener('keydown',e=>e.key==='Escape'&&ouvre(false));
+
+// En-tête : fond plein dès que la page défile
+const tete=$('header'),haut=()=>tete.classList.toggle('plein',scrollY>24);addEventListener('scroll',haut,{passive:true});haut();
 
 // Borne de démonstration
 const plats=[
@@ -321,16 +307,17 @@ const q=plats.map(()=>0),borne=$('#borne');let tm,etape=1;
 const dessine=()=>{
 $('#plats').innerHTML=plats.map((p,i)=>`<button type="button" data-i="${i}"><svg viewBox="0 0 58 50" aria-hidden="true">${p[2]}</svg><span>${tr(p[0])}</span><i>${eur(p[1])}</i></button>`).join('');
 document.querySelectorAll('.rayon').forEach(e=>e.innerHTML=plats.slice(0,+e.dataset.n).map(p=>`<div><svg viewBox="0 0 58 50" aria-hidden="true">${p[2]}</svg><b>${tr(p[0])}</b>${eur(p[1])}</div>`).join(''))};
+// La commande passée à la borne s'affiche en cuisine, puis dans la salle
+const lignes=l=>l.map(([i,n])=>`<li><b>${n}</b> ${tr(plats[i][0])}</li>`).join('');
+const cuisine=()=>{const c=q.map((n,i)=>[i,n]).filter(x=>x[1]);$('#bons').innerHTML=[[41,[[2,1],[3,1]]],[42,etape===3&&c.length?c:[[0,1],[1,1],[2,1]]]].map(([n,l])=>`<div${n===42?' class="neuf"':''}><strong>${n}</strong><ul>${lignes(l)}</ul></div>`).join('')};
+const salle=n=>{$('#cours').innerHTML=(n===1?[40,41,42]:[40,41]).map(x=>`<i${x===42?' class="neuf"':''}>${x}</i>`).join('');$('#prete').textContent=n===2?42:39;$('#prete').classList.toggle('neuf',n===2)};
 const total=()=>q.reduce((s,n,i)=>s+n*plats[i][1],0);
-const vue=n=>{for(const i of[1,2,3])$('#v'+i).classList.toggle('on',i===n);borne.classList.toggle('attend',n===2);borne.classList.toggle('paye',n===3);etape=n;$('#tpeT').textContent=n===2?eur(total()):n===3?tr('Merci'):'KMS';$('#montant').textContent=$('#tk').textContent=eur(total())};
+const vue=n=>{for(const i of[1,2,3])$('#v'+i).classList.toggle('on',i===n);borne.classList.toggle('attend',n===2);borne.classList.toggle('paye',n===3);if(n!==etape){clearTimeout(tm);salle(n===3?1:0);if(n===3)tm=setTimeout(()=>salle(2),4000)}etape=n;cuisine();$('#tpeT').textContent=n===2?eur(total()):n===3?tr('Merci'):'KMS';$('#montant').textContent=$('#tk').textContent=eur(total())};
 const maj=()=>{document.querySelectorAll('#plats button').forEach((b,i)=>{b.querySelector('b')?.remove();if(q[i])b.insertAdjacentHTML('beforeend',`<b>${q[i]}</b>`)});const t=total(),n=q.reduce((a,b)=>a+b,0);$('#payer').disabled=!n;$('#payer').textContent=n?tr('Payer')+' '+eur(t):tr('Choisissez un article');$('#etat').textContent=!n?tr("Touchez un article pour l'ajouter"):langue==='ar'?'عدد المنتجات: '+n:n+' '+tr(n>1?'articles':'article')};
 $('#plats').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;q[i]=Math.min(9,q[i]+1);maj()}};
-$('#payer').onclick=()=>vue(2);
-const paie=()=>{if($('#v2').classList.contains('on')){clearTimeout(tm);vue(3)}};
+$('#payer').onclick=()=>{vue(2);$('#annuler').focus({preventScroll:true})};
+const paie=()=>{if(etape===2)vue(3)};salle(0);
 $('#tpe').onclick=paie;$('#annuler').onclick=()=>vue(1);$('#encore').onclick=()=>{q.fill(0);maj();vue(1)};
-// La borne tourne légèrement avec la souris
-if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)$('.hero').addEventListener('pointermove',e=>borne.style.setProperty('--ry',(-20+e.clientX/innerWidth*26).toFixed(1)+'deg'));
-
 // Écran publicitaire
 const d=[...document.querySelectorAll('#tele>div')];let k=0;
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{d[k].classList.remove('on');k=(k+1)%d.length;d[k].classList.add('on')},4200);
@@ -344,11 +331,11 @@ dire($('#retour'),"Vérifiez votre messagerie, puis envoyez le message. Si rien 
 
 // Applique une langue à toute la page
 for(const id of['#menu','#copier','#retour'])$(id).dataset.fr=$(id).textContent.trim();
-const textes=[],marche=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,n=>n.parentElement.closest('script,style,[data-fr],#plats,.rayon,#etat,#payer,#tpeT,#montant,#tk,#langue')||!n.data.trim()?2:1);
+const textes=[],marche=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,n=>n.parentElement.closest('script,style,[data-fr],#plats,.rayon,#bons,#cours,#prete,#etat,#payer,#tpeT,#montant,#tk,#langue')||!n.data.trim()?2:1);
 while(marche.nextNode())textes.push([marche.currentNode,marche.currentNode.data]);
 const attributs=[...document.querySelectorAll('[aria-label]')].map(e=>[e,'aria-label',e.getAttribute('aria-label')]);attributs.push([$('meta[name=description]'),'content',$('meta[name=description]').content]);
 const parle=l=>{langue=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';$('#langue').value=l;
-for(const[n,t]of textes)n.data=t.replace(t.trim(),()=>tr(t.trim()));for(const[e,a,t]of attributs)e.setAttribute(a,tr(t));document.querySelectorAll('[data-fr]').forEach(e=>e.textContent=tr(e.dataset.fr));dessine();maj();vue(etape);const f=$('#film-kms');f.poster=`video/kms-${l}.jpg`;f.src=`video/kms-${l}.mp4`;f.controls=false;$('#lire').hidden=false};
+for(const[n,t]of textes)n.data=t.replace(t.trim(),()=>tr(t.trim()));for(const[e,a,t]of attributs)e.setAttribute(a,tr(t));document.querySelectorAll('[data-fr]').forEach(e=>e.textContent=tr(e.dataset.fr));dessine();maj();vue(etape);const f=$('#film-kms');f.poster=`video/affiche-${l}.jpg`;f.src=`video/kms-${l}.mp4`;f.controls=false;$('#lire').hidden=false};
 $('#lire').onclick=()=>{const f=$('#film-kms');f.controls=true;$('#lire').hidden=true;f.play().catch(()=>{});f.focus()};
 let choix;try{choix=localStorage.getItem('langue')}catch{}
 const connues=['fr',...Object.keys(LANGUES)];
