@@ -21,11 +21,12 @@
 <meta property="og:url" content="https://www.kmsgen.com/nl/">
 <meta property="og:title" content="KMS Digitals: bestelzuilen, websites en reclame in Brussel">
 <meta property="og:description" content="KMS Digitals ontwerpt en plaatst bestel- en betaalzuilen, maakt websites en reclame, en ontwikkelt de KMS-apps. In Brussel.">
-<meta property="og:image" content="https://www.kmsgen.com/img/partage.jpg">
+<meta property="og:image" content="https://www.kmsgen.com/img/partage.jpg?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/img/icone.png" type="image/png">
-<link rel="apple-touch-icon" href="/img/icone.png">
+<link rel="icon" href="/img/icone-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/img/icone.png?v=2" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/img/icone-apple.png">
 <link rel="preload" href="/fonts/tenor.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/salle.webp" media="(min-width:600px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/salle-m.webp" media="(max-width:599px)" fetchpriority="high">
@@ -55,7 +56,7 @@ p{margin:0;max-width:58ch;text-wrap:pretty}a{color:inherit}img{max-width:100%;he
 header{position:sticky;top:0;z-index:20;color:#fff;height:76px;margin-bottom:-76px;transition:background .25s}
 header.plein,header:has(nav.on){background:var(--fond)}
 header .in{display:flex;align-items:center;gap:clamp(12px,2.2vw,32px);height:100%;padding:0 var(--marge);max-width:none}
-.marque{font:400 25px Tenor,Georgia,serif;text-decoration:none;margin-inline-end:auto;white-space:nowrap;padding:10px 0}
+.marque{font:400 25px Tenor,Georgia,serif;text-decoration:none;margin-inline-end:auto;white-space:nowrap;display:flex;align-items:center;gap:13px}.marque img{width:auto;height:60px;display:block}.complet{display:block;width:210px;height:auto;margin-bottom:18px}@media(max-width:860px){.marque img{height:54px}}@media(max-width:480px),(min-width:861px) and (max-width:1200px){.marque span{display:none}}
 .marque b{font-weight:400;color:#E9CB88}
 nav{display:flex;gap:clamp(16px,2vw,30px);align-items:center}nav a{text-decoration:none;font-size:16px;padding:12px 0;border-bottom:1px solid transparent}nav a:hover,nav a[aria-current]{border-color:var(--or)}nav .btn{min-height:44px;padding:4px 18px;border:0;font-size:16px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.saut{position:absolute;inset-inline-start:12px;top:-80px;z-index:40;background:#fff;color:var(--nuit);padding:12px 18px;border-radius:4px}.saut:focus{top:12px}
 #langue{font:600 16px Instrument,sans-serif;color:#fff;background:#0B1538B0;border:1px solid #8C9BD6;border-radius:4px;min-height:44px;padding:0 10px;cursor:pointer}#langue option{background:var(--nuit)}
@@ -202,7 +203,7 @@ svg{direction:ltr}
 <body>
 <a class="saut" href="#contenu">Naar de inhoud</a>
 <header><div class="in">
-<a class="marque" href="#accueil"><b>KMS</b> Digitals</a>
+<a class="marque" href="#accueil" aria-label="KMS Digitals"><img src="/img/logo.webp" alt="" width="183" height="180"><span><b>KMS</b> Digitals</span></a>
 <select id="langue" aria-label="Taal"><option value="fr" lang="fr">Français</option><option value="nl" selected lang="nl">Nederlands</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="ar" lang="ar">العربية</option></select>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav"><a href="#bornes">Bestelzuilen</a><a href="#sites">Websites</a><a href="#publicite">Reclame</a><a href="#applications">Apps</a><a class="btn" href="#contact">Offerte aanvragen</a></nav>
@@ -330,12 +331,12 @@ svg{direction:ltr}
 </main>
 
 <footer><div class="in">
-<div><div class="t">KMS Digitals</div><p>Bestelzuilen, websites, reclame en apps. Brussel, België.</p></div>
+<div><img class="complet" src="/img/logo-complet.webp" alt="KMS Digitals" width="420" height="512" loading="lazy"><p>Bestelzuilen, websites, reclame en apps. Brussel, België.</p></div>
 <div id="mentions"><h3>Wettelijke vermeldingen</h3><p>Verantwoordelijke uitgever: Ahmed El Farissi, KMS Digitals, Brussel, België. Contact: <a href="mailto:contact@kmsgen.com">contact@kmsgen.com</a></p></div>
 <div><h3>Privacy</h3><p>Deze website gebruikt geen cookies en geen trackingtools. Het formulier opent uw eigen e-mailprogramma: hier wordt niets opgeslagen. Alleen uw taalkeuze wordt bewaard, in uw browser.</p></div>
 </div></footer>
 <div id="bas"><a class="btn" href="#contact">Offerte aanvragen</a></div>
 <aside id="autre" hidden><a></a><button type="button" aria-label="Sluiten">×</button></aside>
-<script src="/site.js?v=7ae53fbd" defer></script>
+<script src="/site.js?v=c789685a" defer></script>
 </body>
 </html>
