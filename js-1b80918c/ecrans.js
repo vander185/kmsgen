@@ -81,7 +81,9 @@ export function site(x,t){const{width:l}=x.canvas,k=l/540;x.save();x.scale(k,k);
 export const AFFICHES={
 cafe:[{k:'croissant',f:'#EBA63A',c:'#3B1B06',t:'affiche',r:-.10,z:1.18},{k:'jus',f:'#0E5A48',c:'#FBEBCB',t:'story',r:.06,z:1.02},{k:'cafe',f:'#C9502B',c:'#FFEBD2',t:'ecran',r:0,z:1.10}],
 snack:[{k:'burger',f:'#D83A1F',c:'#FFE7C2',t:'ecran',r:-.05,z:1.16},{k:'frites',f:'#FFC53A',c:'#57120A',t:'affiche',r:.08,z:1.02},{k:'glace',f:'#F3A5B4',c:'#5B0F2E',t:'story',r:-.03,z:1.06}],
-boutique:[{k:'parfum',f:'#6E1B3B',c:'#FCE1CF',t:'ecran',r:-.05,z:1.0},{k:'savon',f:'#F0B9A4',c:'#54161F',t:'affiche',r:0,z:1.12},{k:'coffret',f:'#E8D9BF',c:'#17254F',t:'post',r:.04,z:1.08}]};
+boutique:[{k:'parfum',f:'#6E1B3B',c:'#FCE1CF',t:'ecran',r:-.05,z:1.0},{k:'savon',f:'#F0B9A4',c:'#54161F',t:'affiche',r:0,z:1.12},{k:'coffret',f:'#E8D9BF',c:'#17254F',t:'post',r:.04,z:1.08}],
+restaurant:[{k:'tajine',f:'#17305F',c:'#FFE6C0',t:'ecran',r:0,z:1.12},{k:'steak',f:'#F2B632',c:'#3A1505',t:'affiche',r:-.04,z:1.14},{k:'pates',f:'#B4261A',c:'#FFEBD0',t:'story',r:.03,z:1.14}],
+boulangerie:[{k:'pain',f:'#A8431C',c:'#FFE8C6',t:'ecran',r:-.03,z:1.10},{k:'baguette',f:'#F3C457',c:'#4A2508',t:'affiche',r:.05,z:1.20},{k:'eclair',f:'#F2BBC4',c:'#4F1420',t:'story',r:-.04,z:1.12}]};
 export const affiche=(x,i,e=1)=>{const{width:l}=x.canvas,k=l/864,L=864,H=1536,A=AFFICHES[etat.genre],a=A[i%A.length],[,t1,t2]=genre().pubs[a.t],p=a.t==='post'?null:plats().find(q=>q.i===a.k);x.save();x.scale(k,k);
  x.fillStyle=a.f;x.fillRect(0,0,L,H);
  // disque de lumière derrière le produit

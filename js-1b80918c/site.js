@@ -1,5 +1,5 @@
 // KMS Digitals : la vitrine, ses quatre lieux, les langues et le devis.
-import{etat,tr,trL,NOM,RACINE,GENRES,TEINTE,rtl,LANGUES}from'./donnees.js';
+import{etat,tr,trL,NOMS,RACINE,GENRES,TEINTE,rtl,LANGUES,genreDe,metierDit}from'./donnees.js';
 import*as EC from'./ecrans.js';
 import{creeVue}from'./vue.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],html=document.documentElement;
@@ -9,7 +9,7 @@ const borne01=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)
 
 // ---------- Langues : la page est écrite en français, on traduit en place ----------
 const cles=(()=>{const e=$('#cles');return e?JSON.parse(e.textContent):null})(),noeuds=[];
-{const saute=n=>n.closest('script,select,#essai,#exemple,#aide,[data-nom]'),w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.data.trim()&&!saute(n.parentElement))noeuds.push([n,'data',n.parentElement.dataset.cle||n.data.trim(),n.data.match(/^\s*/)[0],n.data.match(/\s*$/)[0]]);
+{const saute=n=>n.closest('script,#langue,#essai,#exemple,#aide,[data-nom]'),w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.data.trim()&&!saute(n.parentElement))noeuds.push([n,'data',n.parentElement.dataset.cle||n.data.trim(),n.data.match(/^\s*/)[0],n.data.match(/\s*$/)[0]]);
  $$('[aria-label],[placeholder]').forEach(e=>{if(!saute(e.parentElement))for(const a of['aria-label','placeholder'])if(e.hasAttribute(a))noeuds.push([e,a,e.getAttribute(a)])});if(cles)noeuds.forEach((x,i)=>x[2]=cles[i])}
 const parle=l=>{etat.langue=l;html.lang=l;html.dir=l==='ar'?'rtl':'ltr';for(const[n,a,k,g='',d='']of noeuds)a==='data'?n.data=g+tr(k)+d:n.setAttribute(a,tr(k));$('#langue').value=l;$$('[data-img]').forEach(i=>{const f=`${RACINE}img/v/${i.dataset.img}-${l}.webp`;if(i.getAttribute('src')!==f)i.src=f});document.title=tr('KMS Digitals : bornes, sites web et publicité à Bruxelles');quandLangue.forEach(f=>f())},quandLangue=[];
 $('#langue').onchange=e=>{const l=e.target.value;garde('langue',l);parle(l);if(RACINE==='/')adresse(l);mesure()};
@@ -18,7 +18,7 @@ $('#langue').onchange=e=>{const l=e.target.value;garde('langue',l);parle(l);if(R
 const cv=$('#scene'),LIEUX=['s0','s1','s2','s3'],SECT={s0:'accueil',s1:'bornes',s2:'sites',s3:'publicite'},lieu={};$$('.lieu').forEach(e=>lieu[e.dataset.v]=e);
 let vue=null;try{vue=creeVue(cv,RACINE)}catch(e){console.warn(e)}if(/[?&]sans3d/.test(location.search))vue=null;
 if(!vue)html.classList.add('sans-3d');
-const EX=[['Maison Lune','cafe'],['Chez Nadia','snack'],['Atelier Rose','boutique']];
+const EX=Object.entries(NOMS).map(([g,n])=>[n,g]);
 let ici='s0',de='s0',vers=null,m=0,anim=null,W=1,H=1,fmt='p',cadres={},but={},touche=false,visible=true,choisi=false,ex=0,tEx=0,affiche=0,tAff=-9,tLieu=0;
 const lum={ciel:.25,anneau:0,dedans:0,ens:0,ecran:0,tour:0,salle:1},T0=performance.now()/1000,now=()=>performance.now()/1000-T0+(test?window.__t||0:0);
 const nomVue=s=>s+fmt;
@@ -26,7 +26,9 @@ const nomVue=s=>s+fmt;
 // cadrage : le sujet de chaque lieu remplit la place libre entre l'en-tête et le texte
 const SUJET={s0:[[-1.60,-.1,0],[1.60,-.1,0],[0,-.1,2.90],[0,-.06,3.52]],s0k:[[-1.52,-.06,3.60],[1.52,-.06,2.75]],s1:[[-.34,1.40,.60],[.34,1.40,1.93],[-.34,1.49,1.93],[.34,1.40,.60]],s2:[[-.292,4.315,1.072],[-.208,4.322,1.232],[-.292,4.315,1.232],[-.208,4.322,1.072]],s3:[[4.13,-.1,.57],[5.27,-.1,2.55]]};
 const PART={s0:.87,s0k:.92,s1:.66,s2:.56,s3:.70};
-function mesure(){const r=$('#vitrine').getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);const f=html.classList.contains('saisie')?fmt:W/H>1?'l':'p',change=f!==fmt;fmt=f;releve();eclaire();if(!vue){secours();return}const bas=sousMenu();
+// sur téléphone, l'ombre commence juste au-dessus du texte : l'image reste claire et le titre se lit
+const sommet={},ombre=()=>{const a=sommet[de],b=vers?sommet[vers]:a,h=100*(a+(b-a)*(vers?borne01(.3,.7,m):0)),y=$('.voile').style,haut=fmt==='p'||W<1000&&H>500;y.setProperty('--v0',haut?(h-10).toFixed(1)+'%':'50%');y.setProperty('--v1',haut?(h+5).toFixed(1)+'%':'77%')};
+function mesure(){const r=$('#vitrine').getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);const f=html.classList.contains('saisie')?fmt:W/H>1?'l':'p',change=f!==fmt;fmt=f;releve();eclaire();for(const s of LIEUX)sommet[s]=(lieu[s].querySelector('.texte').getBoundingClientRect().top-r.top)/H;ombre();if(!vue){secours();return}const bas=sousMenu();
  const dpr=Math.min(devicePixelRatio||1,W<700?2.5:2)*net;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
  for(const s of LIEUX){const v=nomVue(s),L=vue.repere(v),J=L.J,saisie=html.classList.contains('saisie')&&s==='s0',q=(saisie?SUJET.s0k:SUJET[s]).map(p=>L.uv(p)),u0=Math.min(...q.map(p=>p[0])),u1=Math.max(...q.map(p=>p[0])),v0=Math.min(...q.map(p=>p[1])),v1=Math.max(...q.map(p=>p[1]));
   const t=lieu[s].querySelector('.texte').getBoundingClientRect(),bw=(u1-u0)*J.l,bh=(v1-v0)*J.h,vert=fmt==='p'||W<1000&&H>500;let x0=0,x1=W,y0=saisie?10:bas+(s==='s0'?12:8),y1=saisie?H-86:t.top-r.top-(s==='s0'?14:16),part=saisie?PART.s0k:PART[s];
@@ -69,11 +71,11 @@ function rend(t,dt=16){if(!vue||!vue.pret(nomVue(de)))return;lumieres(t);if(anim
  if(!allume)lum.ecran=1-(ici==='s3'&&!vers?.7*Math.exp(-(((t-tAff-.07)/.09)**2)):0);
  const bx=calme?0:Math.sin(t*.33)*.8,by=calme?0:Math.sin(t*.27+1)*.6;cx+=(px-cx)*.06;cy+=(py-cy)*.06;ecrans(t);
  vue.rendu({de:nomVue(de),vers:vers&&nomVue(vers),m,cadre:Object.fromEntries(LIEUX.map(s=>[nomVue(s),cadres[s]])),lum,teinte,dx:bx+cx,dy:by+cy,t});cv.classList.add('pret')}
-const exemple=i=>{ex=i%EX.length;rallume(()=>{etat.nom=EX[ex][0];etat.genre=EX[ex][1];etat.couleur=TEINTE[etat.genre];montreGenre();redessine()})};
+const exemple=i=>{ex=i%EX.length;rallume(()=>{etat.nom=EX[ex][0];etat.genre=EX[ex][1];etat.couleur=TEINTE[etat.genre];redessine()});garnit(EX[ex][1])};
 
 // ---------- Passer d'un lieu à l'autre ----------
 const pose=(s,o,x)=>{const e=lieu[s],t=e.querySelector('.texte');e.classList.toggle('passe',o>0&&s!==ici);t.style.opacity=o;t.style.transform=x?`translateX(${x}px)`:''};
-function textes(){const sens=vers?Math.sign(LIEUX.indexOf(vers)-LIEUX.indexOf(de)):0;for(const s of LIEUX){if(!vers)pose(s,s===ici?1:0,0);else if(s===de)pose(s,1-borne01(0,.36,m),-sens*60*borne01(0,.6,m));else if(s===vers)pose(s,borne01(.62,1,m),sens*60*(1-borne01(.55,1,m)));else pose(s,0,0)}const dr=s=>s==='s1'||s==='s2'?1:0,v=vers?dr(de)+(dr(vers)-dr(de))*borne01(.3,.7,m):dr(ici),y=$('.voile').style;y.setProperty('--vd',v);y.setProperty('--vg',1-v);eclaire()}
+function textes(){const sens=vers?Math.sign(LIEUX.indexOf(vers)-LIEUX.indexOf(de)):0;for(const s of LIEUX){if(!vers)pose(s,s===ici?1:0,0);else if(s===de)pose(s,1-borne01(0,.36,m),-sens*60*borne01(0,.6,m));else if(s===vers)pose(s,borne01(.62,1,m),sens*60*(1-borne01(.55,1,m)));else pose(s,0,0)}const dr=s=>s==='s1'||s==='s2'?1:0,v=vers?dr(de)+(dr(vers)-dr(de))*borne01(.3,.7,m):dr(ici),y=$('.voile').style;y.setProperty('--vd',v);y.setProperty('--vg',1-v);ombre();eclaire()}
 function arrive(s){if(calme)for(const k in der)delete der[k];ici=s;de=s;vers=null;m=0;anim=null;for(const k of LIEUX){const on=k===s;lieu[k].classList.toggle('ici',on);lieu[k].inert=!on}textes();marque();const h=SECT[s];try{history.replaceState(null,'',s==='s0'?location.pathname+location.search:'#'+h)}catch{}secours();prepare();if(suite){const x=suite;suite=null;if(x!==s)va(x)}}
 const secours=()=>{if(html.classList.contains('sans-3d'))$('.secours').style.backgroundImage=`url(${RACINE}img/v/x-${ici}${W/H>1?'l':'p'}.webp)`};
 // la lumière du menu suit le doigt d'un lieu à l'autre ; sur la façade et au devis, elle s'éteint
@@ -106,32 +108,51 @@ zone.addEventListener('mousemove',e=>{zone.style.cursor=!e.target.closest('butto
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,dialog')||scrollY>H*.5)return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const c=LIEUX[LIEUX.indexOf(ici)+d*(rtl()?-1:1)];if(c){e.preventDefault();va(c)}});
 const suivante=()=>{choisi=true;affiche++;tAff=now();if(calme||!vue)redessine();reveille()};
 
+// ---------- Le type de commerce : un bouton, une liste ----------
+const champ=$('#nom'),autre=$('#autre'),types=$('#types'),garnit=g=>GENRES[g].plats.forEach(p=>EC.charge(p.i));let appel=null;
+const nomme=n=>{etat.ecrit=n.trim();etat.nom=etat.ecrit||NOMS[etat.genre];const f=$('#f-commerce');if(!f.dataset.main)f.value=etat.ecrit;redessine()};
+// le choix se voit partout : sur l'accueil, dans le devis et dans les réglages de la borne
+const habille=b=>{b.querySelector('.med').dataset.k=etat.metier;b.querySelector('.valeur').textContent=metierDit()||tr(etat.metier?'Autre':'Choisissez');b.classList.toggle('vide',!etat.metier)};
+const montreMetier=()=>{$$('.type').forEach(habille);types.querySelectorAll('[data-metier]').forEach(b=>{const k=b.dataset.metier,p=k==='autre'&&etat.metier===k&&etat.precise;b.setAttribute('aria-pressed',k===etat.metier);const m=b.lastElementChild;if(p){m.dataset.mot=p;b.setAttribute('aria-label',p)}else{delete m.dataset.mot;b.removeAttribute('aria-label')}})};
+const metier=k=>{choisi=true;etat.metier=k;const g=genreDe(k),change=g!==etat.genre;etat.genre=g;if(change){etat.couleur=TEINTE[g];garnit(g)}
+ const pose=()=>{if(!etat.ecrit&&!champ.value.trim())etat.nom=NOMS[g];redessine()};montreMetier();if(!visible||$('dialog[open]'))pose();else if(change||etat.nom!==NOMS[g])rallume(pose);borneE?.metier()};
+// la liste se déplie autour du bouton touché, toujours entière à l'écran, même quand le clavier est ouvert
+const place=()=>{if(!types.open)return;const v=visualViewport||{width:innerWidth,height:innerHeight,offsetTop:0},r=appel.getBoundingClientRect(),c=(appel.closest('.barre')||appel).getBoundingClientRect(),L=Math.min(v.width-24,Math.max(400,Math.min(460,c.width))),x=Math.max(12,Math.min(c.left+(c.width-L)/2,v.width-L-12)),S=types.style;
+ S.setProperty('--l',L+'px');S.setProperty('--hm',v.height-24+'px');const h=types.offsetHeight,y=v.offsetTop+Math.max(12,Math.min(r.top-v.offsetTop+r.height/2-h/2,v.height-h-12));S.setProperty('--x',x+'px');S.setProperty('--y',y+'px');
+ [['--ct',r.top-y],['--cb',y+h-r.bottom],['--cl',r.left-x],['--cr',x+L-r.right]].forEach(([k,n])=>S.setProperty(k,Math.max(0,n)+'px'))};
+const ouvreTypes=b=>{appel=b;types.classList.remove('ecrit','part');montreMetier();types.showModal();place();b.setAttribute('aria-expanded',true);(types.querySelector('[aria-pressed=true]')||types.querySelector('ul button')).focus({preventScroll:true})};
+const prends=k=>{types.classList.add('part');setTimeout(()=>{types.close();metier(k)},calme?0:210)};
+document.addEventListener('click',e=>{const b=e.target.closest('.type');if(b)ouvreTypes(b)});types.addEventListener('close',()=>appel?.setAttribute('aria-expanded',false));
+types.querySelectorAll('ul button').forEach(b=>b.onclick=()=>{const k=b.dataset.metier;if(k!=='autre'){types.querySelectorAll('ul button').forEach(x=>x.setAttribute('aria-pressed',x===b));prends(k);return}types.classList.add('ecrit');autre.value=etat.precise;place();autre.focus({preventScroll:true})});// « Autre » : le visiteur écrit son activité
+$('#t-autre').addEventListener('submit',e=>{e.preventDefault();etat.precise=autre.value.trim();prends('autre')});
+types.addEventListener('keydown',e=>{const B=[...types.querySelectorAll('ul button')],i=B.indexOf(document.activeElement),n={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:B.length-1}[e.key];if(n===undefined||types.classList.contains('ecrit'))return;e.preventDefault();B[(n+B.length)%B.length].focus()});
+visualViewport?.addEventListener('resize',place);visualViewport?.addEventListener('scroll',place);addEventListener('resize',place);
+montreMetier();
+
 // ---------- Le nom du commerce ----------
-const champ=$('#nom'),montreGenre=()=>$$('.metiers [data-genre]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.genre===etat.genre));
-const nomme=(n,g)=>{etat.ecrit=n.trim();etat.nom=etat.ecrit||NOM;if(g){etat.genre=g;etat.couleur=TEINTE[g];montreGenre()}const f=$('#f-commerce');if(!f.dataset.main)f.value=etat.ecrit;redessine()};
-champ.addEventListener('input',()=>{choisi=true;etat.nom=champ.value.trim()||NOM;enseigne();reveille()});
+champ.addEventListener('input',()=>{choisi=true;etat.nom=champ.value.trim()||NOMS[etat.genre];enseigne();reveille()});
 $('#f-commerce').addEventListener('input',e=>{e.target.dataset.main=1});
+// avec le clavier du téléphone, on ne garde que le champ et l'enseigne
 const doigt=matchMedia('(pointer:coarse)').matches;
-champ.addEventListener('focus',()=>{choisi=true;if(!champ.value){etat.nom=NOM;enseigne()}if(doigt){petit=false;hAv=innerHeight;html.classList.add('saisie');taille();mesure()}});// le bouton ne prend pas le focus : sinon la page bougerait sous le doigt avant le clic
-$('#nommer .bt').addEventListener('mousedown',e=>e.preventDefault());
-champ.addEventListener('blur',()=>{if(html.classList.contains('saisie'))setTimeout(()=>{if(document.activeElement===champ)return;html.classList.remove('saisie');html.style.removeProperty('--h');mesure()},140)});
-let petit=false,hAv=0;const taille=()=>{const v=visualViewport;if(v&&html.classList.contains('saisie')){if(v.height<hAv*.8)petit=true;else if(petit&&v.height>hAv*.9){petit=false;champ.blur();return}html.style.setProperty('--h',Math.round(v.height)+'px');scrollTo(0,0)}};visualViewport?.addEventListener('resize',()=>{taille();mesure()});
-const etape=n=>{const a=$('.avant'),b=$('.apres');a.hidden=n;b.hidden=!n;mesure()};
+champ.addEventListener('focus',()=>{choisi=true;if(!champ.value){etat.nom=NOMS[etat.genre];enseigne()}if(doigt){petit=false;hAv=innerHeight;html.classList.add('saisie');taille();mesure()}});
+champ.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===champ)return;if(html.classList.contains('saisie')){html.classList.remove('saisie');html.style.removeProperty('--h')}mesure()},140));
+$('#nommer .bt').addEventListener('mousedown',e=>e.preventDefault());// le bouton ne prend pas le focus : sinon la page bougerait sous le doigt avant le clic
+let petit=false,hAv=0;const taille=()=>{const v=visualViewport;if(v&&html.classList.contains('saisie')){if(v.height<hAv*.8)petit=true;else if(petit&&v.height>hAv*.9){petit=false;champ.blur();return}html.style.setProperty('--h',Math.round(v.height)+'px');zone.scrollTop=0;scrollTo(0,0)}};visualViewport?.addEventListener('resize',()=>{taille();mesure()});
+const etape=n=>{const b=$('.apres');if(n)b.classList.toggle('choix',!etat.metier);$('.avant').hidden=n;b.hidden=!n;mesure()};
 $('#nommer').addEventListener('submit',e=>{e.preventDefault();choisi=true;const n=champ.value.trim();champ.blur();if(!n){champ.focus();return}scrollTo(0,0);if(html.classList.contains('sans-3d')){nomme(n);essaie();return}rallume(()=>nomme(n));setTimeout(()=>{etape(true);$('.apres h2').focus({preventScroll:true})},calme?0:900)});
-$('#changer').onclick=()=>{etape(false);champ.focus();champ.select()};
-$$('.metiers [data-genre]').forEach(b=>b.onclick=()=>{choisi=true;if(b.dataset.genre===etat.genre)return;etat.genre=b.dataset.genre;montreGenre();rallume(()=>nomme(champ.value,b.dataset.genre))});
+$('#changer').onclick=()=>{etape(false);if(doigt)$('.avant .type').focus({preventScroll:true});else{champ.focus();champ.select()}};
 
 // ---------- Fenêtres ----------
 let borneE=null,siteE=null;const ouvre=d=>{d.showModal()},ferme=()=>$$('dialog[open]').forEach(d=>d.close());
-const agir={nom:n=>{champ.value=n;nomme(n)},couleur:c=>{etat.couleur=c;redessine()},genre:g=>nomme(champ.value,g),prix:redessine,devis:p=>devisPour(p||'p1')};
-const style=()=>style.p||=new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href=RACINE+'css/essai.css';l.onload=l.onerror=r;document.head.append(l)});
+const agir={nom:n=>{champ.value=n;nomme(n)},couleur:c=>{etat.couleur=c;redessine()},habille,choisir:ouvreTypes,prix:redessine,devis:p=>devisPour(p||'p1')};
+const style=()=>style.p||=new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href=RACINE+'css-1b80918c/essai.css';l.onload=l.onerror=r;document.head.append(l)});
 async function essaie(){choisi=true;const[m]=await Promise.all([import('./borne.js'),style()]);borneE||=m.creeBorne($('#essai'),agir);borneE.ouvre()}
 async function exempleSite(){choisi=true;const[m]=await Promise.all([import('./exemple.js'),style()]);siteE||=m.creeExemple($('#exemple'),agir);siteE.ouvre()}
 let aideE=null;const agirAide={borne:()=>essaie(),site:()=>exempleSite(),pub:()=>{scrollTo({top:0});va('s3')},applis:()=>ouvre($('#d-applis')),film:()=>projette('kms'),
  devis:(p,mot)=>{for(const k of p){const e=document.getElementById(k);if(e)e.checked=true}coche();const m=$('#f-message');if(mot&&!m.dataset.main){m.value=mot;grandit()}devisPour()}};
 async function aider(q){choisi=true;const[m]=await Promise.all([import('./aide.js'),style()]);aideE||=m.creeAide($('#aide'),agirAide);aideE.ouvre(q)}
 const grandit=()=>{const m=$('#f-message');m.style.height='auto';m.style.height=Math.min(320,m.scrollHeight+2)+'px'};$('#f-message').addEventListener('input',e=>{e.target.dataset.main=1;grandit()});$('#ouvre-aide').onclick=()=>aider();
-quandLangue.push(()=>{borneE?.langue();siteE?.langue();aideE?.langue();$('.langue').dataset.court=etat.langue==='ar'?'ع':etat.langue.toUpperCase();redessine()});
+quandLangue.push(()=>{borneE?.langue();siteE?.langue();aideE?.langue();montreMetier();$('.langue').dataset.court=etat.langue==='ar'?'ع':etat.langue.toUpperCase();redessine()});
 $$('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',reveille)});
 const FILMS={film:'Film KMS Digitals',kms:'Vidéo : comment ça marche'};// deux formats : vertical sur un téléphone, large sur un écran
 const cine=$('#cinema'),lect=cine.querySelector('video');function projette(k){const f=innerHeight>innerWidth?'p':'l';cine.classList.toggle('haut',f==='p');cine.setAttribute('aria-label',tr(FILMS[k]));lect.src=`${RACINE}video/${k}-${f}-${etat.langue}.mp4`;lect.poster=`${RACINE}video/${k}-${f}-${etat.langue}.jpg`;ouvre(cine);lect.play().catch(()=>{})}cine.addEventListener('close',()=>{if(cine.open)return;lect.pause();lect.removeAttribute('src');lect.load()});
@@ -140,7 +161,7 @@ const devisPour=p=>{ferme();if(p){const e=document.getElementById(p);if(e){e.che
 document.addEventListener('click',e=>{const b=e.target.closest('[data-aide],[data-va],[data-essai],[data-exemple],[data-affiche],[data-detail],[data-film],a[href="#contact"]');if(!b)return;const d=b.dataset;if('aide'in d)aider();else if(d.va){e.preventDefault();va(d.va)}else if('essai'in d)essaie();else if('exemple'in d)exempleSite();else if('affiche'in d)suivante();else if(d.detail)ouvre(document.getElementById(d.detail));else if(d.film)projette(d.film);else{e.preventDefault();devisPour(d.projet)}});
 
 // ---------- Devis ----------
-let corps='';$('#devis').addEventListener('submit',e=>{e.preventDefault();const P=$$('#devis [type=checkbox]:checked').map(x=>tr(x.value)),v=i=>$('#f-'+i).value.trim(),l=[];const c=v('commerce');l.push(tr('Bonjour,'),'',P.length?tr('Je souhaite un devis pour :')+' '+P.join(rtl()?'، ':', '):tr('Je souhaite un devis.'));if(c)l.push(tr('Mon commerce :')+' '+c+(etat.ecrit?` (${tr(GENRES[etat.genre].lieu)})`:''));if(v('tel'))l.push(tr('Mon téléphone :')+' '+v('tel'));if(v('message'))l.push('',v('message'));corps=l.join('\n');const sujet=tr('Demande de devis')+(c?' : '+c:'');
+let corps='';$('#devis').addEventListener('submit',e=>{e.preventDefault();const P=$$('#devis [type=checkbox]:checked').map(x=>tr(x.value)),v=i=>$('#f-'+i).value.trim(),l=[];const c=v('commerce');l.push(tr('Bonjour,'),'',P.length?tr('Je souhaite un devis pour :')+' '+P.join(rtl()?'، ':', '):tr('Je souhaite un devis.'));const q=metierDit();if(c||q)l.push(tr('Mon commerce :')+' '+(c&&q?`${c} (${q})`:c||q));if(v('tel'))l.push(tr('Mon téléphone :')+' '+v('tel'));if(v('message'))l.push('',v('message'));corps=l.join('\n');const sujet=tr('Demande de devis')+(c?' : '+c:'');
  $('#gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to=contact@kmsgen.com&su='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(corps);$('#retour').textContent=tr('Vérifiez le message dans votre messagerie, puis envoyez-le.');$('#secours').hidden=false;location.href='mailto:contact@kmsgen.com?subject='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(corps.replace(/\n/g,'\r\n'))});
 $('#copie-message').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(corps)}catch{const t=document.createElement('textarea');t.value=corps;document.body.append(t);t.select();document.execCommand('copy');t.remove()}b.textContent=tr('Copié');setTimeout(()=>b.textContent=tr('Copier le message'),2200)};
 
@@ -154,7 +175,9 @@ const adresse=l=>history.replaceState(null,'',(l==='fr'?'/':`/${l}/`)+location.s
 const ancre={bornes:'s1',sites:'s2',publicite:'s3'}[location.hash.slice(1)];LIEUX.forEach(k=>lieu[k].inert=k!=='s0');textes();mesure();
 Promise.all(['400 40px "Tenor Sans"','400 40px "Red Hat Display"','600 40px "Red Hat Display"','700 40px "Red Hat Display"','800 40px "Red Hat Display"','900 40px "Red Hat Display"'].map(f=>document.fonts.load(f,'aéA')).concat(rtl()?[document.fonts.load('500 40px Alexandria','م')]:[])).catch(()=>{}).then(()=>{mesure();redessine()});
 if(vue){Promise.all(GENRES.cafe.une.map(i=>EC.charge(GENRES.cafe.plats[i].i))).then(()=>{delete der.borne});
- vue.charge(nomVue('s0')).promesse.then(()=>{enseigne();tEx=now()+3;if(calme)fini();else{allume={t0:now()+.15,tout:1}}if(ancre)setTimeout(()=>va(ancre),calme?0:300);requestAnimationFrame(trame);parti=true;prepare();for(const g in GENRES)GENRES[g].plats.forEach(p=>EC.charge(p.i))},()=>{html.classList.add('sans-3d');vue=null;secours()})}else{fini();secours();if(ancre)va(ancre)}
+ vue.charge(nomVue('s0')).promesse.then(()=>{enseigne();tEx=now()+3;if(calme)fini();else{allume={t0:now()+.15,tout:1}}if(ancre)setTimeout(()=>va(ancre),calme?0:300);requestAnimationFrame(trame);parti=true;prepare();for(const g in GENRES)EC.charge(GENRES[g].plats[GENRES[g].une[0]].i);garnit(etat.genre)},()=>{html.classList.add('sans-3d');vue=null;secours()})}else{fini();secours();if(ancre)va(ancre)}
+// les fenêtres s'ouvrent sans attendre : leur code arrive pendant que le visiteur regarde la façade
+if(!navigator.connection?.saveData)setTimeout(()=>{const f=()=>{style();for(const k of['borne','exemple','aide'])import(`./${k}.js`).catch(()=>{})};self.requestIdleCallback?requestIdleCallback(f,{timeout:5000}):f()},2500);
 // adresses directes : #essai ouvre la borne d'essai, #applications les applis, #video les films
 {const l={essai:essaie,applications:()=>ouvre($('#d-applis')),video:()=>$('#films').scrollIntoView()}[location.hash.slice(1)];if(l)setTimeout(()=>{l();history.replaceState(null,'',location.pathname+location.search)},calme?0:700)}
 const pj={borne:'p1',site:'p2',publicite:'p3'}[new URLSearchParams(location.search).get('projet')];if(pj)devisPour(pj);
