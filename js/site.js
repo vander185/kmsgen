@@ -10,7 +10,7 @@ const borne01=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)
 // ---------- Langues : la page est écrite en français, on traduit en place ----------
 const cles=(()=>{const e=$('#cles');return e?JSON.parse(e.textContent):null})(),noeuds=[];
 {const saute=n=>n.closest('script,select,#essai,#exemple,#aide,[data-nom]'),w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.data.trim()&&!saute(n.parentElement))noeuds.push([n,'data',n.parentElement.dataset.cle||n.data.trim(),n.data.match(/^\s*/)[0],n.data.match(/\s*$/)[0]]);
- $$('[aria-label],[placeholder]').forEach(e=>{if(!saute(e))for(const a of['aria-label','placeholder'])if(e.hasAttribute(a))noeuds.push([e,a,e.getAttribute(a)])});if(cles)noeuds.forEach((x,i)=>x[2]=cles[i])}
+ $$('[aria-label],[placeholder]').forEach(e=>{if(!saute(e.parentElement))for(const a of['aria-label','placeholder'])if(e.hasAttribute(a))noeuds.push([e,a,e.getAttribute(a)])});if(cles)noeuds.forEach((x,i)=>x[2]=cles[i])}
 const parle=l=>{etat.langue=l;html.lang=l;html.dir=l==='ar'?'rtl':'ltr';for(const[n,a,k,g='',d='']of noeuds)a==='data'?n.data=g+tr(k)+d:n.setAttribute(a,tr(k));$('#langue').value=l;$$('[data-img]').forEach(i=>{const f=`${RACINE}img/v/${i.dataset.img}-${l}.webp`;if(i.getAttribute('src')!==f)i.src=f});document.title=tr('KMS Digitals : bornes, sites web et publicité à Bruxelles');quandLangue.forEach(f=>f())},quandLangue=[];
 $('#langue').onchange=e=>{const l=e.target.value;garde('langue',l);parle(l);if(RACINE==='/')adresse(l);mesure()};
 
