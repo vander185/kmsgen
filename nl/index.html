@@ -32,17 +32,18 @@
 <link rel="preload" href="/fonts/rh-text.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" href="/img/v/s0p-a.webp" as="fetch" crossorigin="" media="(max-aspect-ratio:1/1)">
 <link rel="preload" href="/img/v/s0l-a.webp" as="fetch" crossorigin="" media="(min-aspect-ratio:1001/1000)">
-<link rel="modulepreload" href="/js-9af24b7f/vue.js">
-<link rel="modulepreload" href="/js-9af24b7f/ecrans.js">
-<link rel="modulepreload" href="/js-9af24b7f/textes.js">
-<link rel="stylesheet" href="/css-9af24b7f/site.css">
-<script type="module" src="/js-9af24b7f/site.js"></script>
-<noscript><style>#menu{width:fit-content}#vitrine{height:auto;overflow:visible}.lieu{position:relative;visibility:visible;min-height:340px}.texte{pointer-events:auto}.lieu:first-of-type{min-height:92vh}.secours{display:block;height:92vh;background:linear-gradient(transparent 52%,rgba(6,9,18,.86) 74%,#060912 96%),url(/img/v/x-s0p.webp) 50% 0/cover no-repeat}#nommer,.type,#menu button,.neon,.lieu button,#devis button,#films,.aider{display:none}</style></noscript>
+<link rel="modulepreload" href="/js-718c0e2e/vue.js">
+<link rel="modulepreload" href="/js-718c0e2e/ecrans.js">
+<link rel="modulepreload" href="/js-718c0e2e/textes.js">
+<link rel="stylesheet" href="/css-718c0e2e/site.css">
+<script src="/js-718c0e2e/langue.js"></script>
+<script type="module" src="/js-718c0e2e/site.js"></script>
+<noscript><style>#menu{width:fit-content}#vitrine{height:auto;overflow:visible}.lieu{position:relative;visibility:visible;min-height:340px}.texte{pointer-events:auto}.lieu:first-of-type{min-height:92vh}.secours{display:block;height:92vh;background:linear-gradient(transparent 52%,rgba(6,9,18,.86) 74%,#060912 96%),url(/img/v/x-s0p.webp) 50% 0/cover no-repeat}#nommer,.type,#menu button,.neon,.lieu button,#devis button,.recit button,.aider{display:none}</style></noscript>
 </head>
 <body>
 <a class="saut" href="#contact">Offerte aanvragen</a>
 <header id="tete">
-<a class="marque" href="#accueil" data-va="s0"><img src="/img/logo.webp" width="183" height="180" alt=""><span>KMS Digitals</span></a>
+<a class="marque" href="#accueil" data-va="s0" aria-label="KMS Digitals"><img src="/img/logo.webp" width="183" height="180" alt=""><span>KMS Digitals</span></a>
 <button type="button" class="aider" id="ouvre-aide"><i class="rond"></i><span>AI-hulp</span></button>
 <label class="langue" data-court="NL"><span class="vh">Taal</span><select id="langue"><option value="fr" lang="fr">Français</option><option value="nl" lang="nl" selected="">Nederlands</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="ar" lang="ar">العربية</option></select></label>
 </header>
@@ -62,7 +63,7 @@
 
 <section class="lieu ici" id="accueil" data-v="s0"><div class="texte">
 <div class="avant"><h1>Zet uw zaak in het licht</h1>
-<p>Bestelzuil, website en reclame: KMS Digitals regelt alles, in Brussel.</p>
+<p>Bestelzuil, website en reclame: KMS Digitals regelt alles, in Brussel. <button type="button" class="lien" data-film="film">De video bekijken</button></p>
 <form id="nommer" class="barre"><button type="button" class="type" aria-haspopup="dialog"><i class="med" data-k=""></i><span class="mots"><small>Soort zaak</small><b class="valeur">Kies</b></span><i class="fleche"></i></button>
 <div class="rang"><label class="vh" for="nom">Naam van uw zaak</label><input id="nom" type="text" maxlength="28" placeholder="Naam van uw zaak" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="bt lum">Aanzetten</button></div></form></div>
 <div class="apres" hidden=""><h2 tabindex="-1">Voilà.</h2>
@@ -90,6 +91,13 @@
 </div></section>
 </div>
 
+<section id="film" aria-labelledby="tf">
+<div class="toile" data-film="film" aria-hidden="true"><picture><source media="(max-width:999px)" srcset="/img/v/film-p.webp"><img src="/img/v/film-l.webp" width="1600" height="762" alt="" loading="lazy"></picture><video muted="" loop="" playsinline="" preload="none" tabindex="-1"></video></div>
+<div class="recit"><h2 id="tf">Een avond in uw zaak</h2>
+<p>Van bestelling tot bediening, in minder dan een minuut. <button type="button" class="lien" data-film="kms">Hoe het werkt</button></p>
+<div class="cta"><button type="button" class="bt lum" data-film="film"><i class="joue" aria-hidden="true"></i>De video bekijken</button><small class="mention">Beelden gemaakt met AI</small></div></div>
+</section>
+
 <section id="contact">
 <div class="parler"><h2>Uw offerte in twee stappen</h2>
 <p>Kies en verstuur. U ontvangt een voorstel en een prijs per e⁠-⁠mail.</p></div>
@@ -113,10 +121,6 @@
 </form>
 </section>
 
-<section id="films" aria-label="Video’s">
-<button type="button" class="film" data-film="film"><img src="/img/v/film.webp" width="640" height="360" alt="" loading="lazy"><i></i><span>De film van KMS Digitals</span></button>
-<button type="button" class="film" data-film="kms"><img data-img="kms" src="/img/v/kms-nl.webp" width="640" height="360" alt="" loading="lazy"><i></i><span>Hoe het werkt</span></button>
-</section>
 </main>
 
 <footer>
@@ -165,8 +169,8 @@
 <dialog id="essai" aria-label="Simulatie van de zuil"></dialog>
 <dialog id="exemple" aria-label="Voorbeeldwebsite"></dialog>
 <dialog id="aide" aria-labelledby="titre-aide"></dialog>
-<dialog id="cinema" aria-label="Video"><form method="dialog"><button class="ferme" aria-label="Sluiten"></button></form><video controls="" playsinline="" preload="none"></video></dialog>
+<dialog id="cinema" aria-label="Video"><form method="dialog"><button class="ferme" aria-label="Sluiten"></button></form><video controls="" playsinline="" preload="none"></video><small class="mention">Beelden gemaakt met AI</small></dialog>
 
 
-<script type="application/json" id="cles">["Demander un devis","KMS Digitals","Aide IA","Langue","Borne§quai","Site web§quai","Publicité","Applis","Devis§menu","Allumez votre commerce","Borne de commande, site web et publicité : KMS Digitals s'occupe de tout, à Bruxelles.","Type de commerce","Choisissez","Nom de votre commerce","Allumer","Et voilà.","Tout porte maintenant votre nom.","Type de commerce","Choisissez","Voir ma borne","Modifier","Vos clients commandent et paient eux-mêmes","Par carte ou par téléphone. Votre équipe reçoit la commande aussitôt.","Tous les détails","Essayer la borne","Devis","Votre site prend les commandes jour et nuit","Vos clients choisissent, commandent et paient de chez eux.","Tous les détails","Ouvrir l'exemple","Devis","Une affiche qui arrête les passants","Écrans, affiches, menus et réseaux sociaux, à votre image.","Tous les détails","Changer l'affiche","Devis","Votre devis en deux gestes","Choisissez, puis envoyez. Vous recevez une proposition et un prix par e-mail.","Votre projet","Borne§quai","Site web§quai","Publicité","Nom de votre commerce","Type de commerce","Choisissez","Téléphone (facultatif)","Message (facultatif)","Préparer l'e-mail","Votre messagerie s'ouvre avec le message déjà écrit.","Votre messagerie ne s'est pas ouverte ?","Copier le message","Ouvrir dans Gmail","Ou écrivez-nous :","contact@kmsgen.com","Une question ? Demandez à l'aide IA","Le film KMS Digitals","Comment ça marche","KMS Digitals, Bruxelles. Bornes, sites web, publicité et applications.","Mentions légales","Éditeur et responsable : Ahmed El Farissi, KMS Digitals, Bruxelles, Belgique. Contact :","contact@kmsgen.com","Licences des applications","Vie privée","Ce site n'utilise ni cookie ni outil de suivi. Le formulaire ouvre votre propre messagerie : rien n'est enregistré ici. Seul votre choix de langue est gardé, dans votre navigateur.","L'aide IA envoie vos questions à ElevenLabs, notre prestataire d'intelligence artificielle, qui rédige les réponses et garde la conversation 30 jours. N'y écrivez rien de confidentiel.","La borne en détail","Panier","Avant de payer, le client revoit sa commande et change ce qu'il veut.","Paiement","Bancontact, cartes de débit et de crédit, sans contact avec la carte ou le téléphone.","Votre carte","Photos, prix, menus et suppléments à votre image. Vous les modifiez vous-même.","Files d'attente","Un numéro par client, affiché sur un écran dans la salle.","Installation","Nous posons la borne, relions les écrans et testons le paiement avec vous.","Image en 3D. Le modèle de la borne se choisit avec vous.","Demander un devis pour une borne","Le site en détail","Vente en ligne","Commande et paiement en ligne","Langues","Une ou plusieurs langues","Mises à jour","Prix, photos et textes que vous modifiez vous-même","Téléphone","Aussi soigné sur téléphone que sur ordinateur","Demander un devis pour un site","La publicité en détail","En vitrine","Vidéos pour écran et affiches","Au comptoir","Menus et tableaux de prix","Sur les réseaux","Publications et stories","Votre image","Partout la même identité : on vous reconnaît tout de suite.","Demander un devis pour une publicité","Les applications KMS","Gratuites, pour téléphone Android et pour la télé.","KMS Athan","Télécharger","Horaires de prière, Coran et Qibla.","KMS Player","Télécharger","Un lecteur pour vos listes M3U et Xtream. Il ne fournit aucune chaîne.","KMS Tube","Télécharger","Vos chaînes et vos playlists vidéo, sur le téléphone.","KMS TV","Télécharger","Vos chaînes et vos playlists vidéo, sur la télé.","KMS Pack","Tout installer","Reconnaît votre téléphone ou votre télé et installe les applications KMS qui lui conviennent.","Quel est votre type de commerce ?","Quelle est votre activité ?","Snack§lieu","Restaurant§lieu","Cafétéria§lieu","Boulangerie§lieu","Boutique§lieu","Autre","Votre activité","OK","Nos services","Nom de votre commerce","Vidéos","Fermer","Fermer","Fermer","Fermer","Fermer","Coiffeur, pharmacie…","Simulation de la borne","Exemple de site","Vidéo","Fermer"]</script>
+<script type="application/json" id="cles">["Demander un devis","KMS Digitals","Aide IA","Langue","Borne§quai","Site web§quai","Publicité","Applis","Devis§menu","Allumez votre commerce","Borne de commande, site web et publicité : KMS Digitals s'occupe de tout, à Bruxelles.","Voir la vidéo","Type de commerce","Choisissez","Nom de votre commerce","Allumer","Et voilà.","Tout porte maintenant votre nom.","Type de commerce","Choisissez","Voir ma borne","Modifier","Vos clients commandent et paient eux-mêmes","Par carte ou par téléphone. Votre équipe reçoit la commande aussitôt.","Tous les détails","Essayer la borne","Devis","Votre site prend les commandes jour et nuit","Vos clients choisissent, commandent et paient de chez eux.","Tous les détails","Ouvrir l'exemple","Devis","Une affiche qui arrête les passants","Écrans, affiches, menus et réseaux sociaux, à votre image.","Tous les détails","Changer l'affiche","Devis","Une soirée dans votre commerce","De la première commande au plateau servi, en moins d'une minute.","Comment ça marche","Voir la vidéo","Images créées avec l'IA","Votre devis en deux gestes","Choisissez, puis envoyez. Vous recevez une proposition et un prix par e-mail.","Votre projet","Borne§quai","Site web§quai","Publicité","Nom de votre commerce","Type de commerce","Choisissez","Téléphone (facultatif)","Message (facultatif)","Préparer l'e-mail","Votre messagerie s'ouvre avec le message déjà écrit.","Votre messagerie ne s'est pas ouverte ?","Copier le message","Ouvrir dans Gmail","Ou écrivez-nous :","contact@kmsgen.com","Une question ? Demandez à l'aide IA","KMS Digitals, Bruxelles. Bornes, sites web, publicité et applications.","Mentions légales","Éditeur et responsable : Ahmed El Farissi, KMS Digitals, Bruxelles, Belgique. Contact :","contact@kmsgen.com","Licences des applications","Vie privée","Ce site n'utilise ni cookie ni outil de suivi. Le formulaire ouvre votre propre messagerie : rien n'est enregistré ici. Seul votre choix de langue est gardé, dans votre navigateur.","L'aide IA envoie vos questions à ElevenLabs, notre prestataire d'intelligence artificielle, qui rédige les réponses et garde la conversation 30 jours. N'y écrivez rien de confidentiel.","La borne en détail","Panier","Avant de payer, le client revoit sa commande et change ce qu'il veut.","Paiement","Bancontact, cartes de débit et de crédit, sans contact avec la carte ou le téléphone.","Votre carte","Photos, prix, menus et suppléments à votre image. Vous les modifiez vous-même.","Files d'attente","Un numéro par client, affiché sur un écran dans la salle.","Installation","Nous posons la borne, relions les écrans et testons le paiement avec vous.","Image en 3D. Le modèle de la borne se choisit avec vous.","Demander un devis pour une borne","Le site en détail","Vente en ligne","Commande et paiement en ligne","Langues","Une ou plusieurs langues","Mises à jour","Prix, photos et textes que vous modifiez vous-même","Téléphone","Aussi soigné sur téléphone que sur ordinateur","Demander un devis pour un site","La publicité en détail","En vitrine","Vidéos pour écran et affiches","Au comptoir","Menus et tableaux de prix","Sur les réseaux","Publications et stories","Votre image","Partout la même identité : on vous reconnaît tout de suite.","Demander un devis pour une publicité","Les applications KMS","Gratuites, pour téléphone Android et pour la télé.","KMS Athan","Télécharger","Horaires de prière, Coran et Qibla.","KMS Player","Télécharger","Un lecteur pour vos listes M3U et Xtream. Il ne fournit aucune chaîne.","KMS Tube","Télécharger","Vos chaînes et vos playlists vidéo, sur le téléphone.","KMS TV","Télécharger","Vos chaînes et vos playlists vidéo, sur la télé.","KMS Pack","Tout installer","Reconnaît votre téléphone ou votre télé et installe les applications KMS qui lui conviennent.","Quel est votre type de commerce ?","Quelle est votre activité ?","Snack§lieu","Restaurant§lieu","Cafétéria§lieu","Boulangerie§lieu","Boutique§lieu","Autre","Votre activité","OK","Images créées avec l'IA","KMS Digitals","Nos services","Nom de votre commerce","Fermer","Fermer","Fermer","Fermer","Fermer","Coiffeur, pharmacie…","Simulation de la borne","Exemple de site","Vidéo","Fermer"]</script>
 </body></html>
