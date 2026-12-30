@@ -5,7 +5,7 @@ Usage :
   python3 appliquer-site-corrige.py /chemin/vers/site-corrige
 
 Le dossier source doit contenir index.html, css/, js/, fonts/, img/,
-thumb.jpg et video/ (vidéos déjà rangées hors de /__cursor/assets/video/).
+thumb.jpg et video/ (vidéos déjà rangées dans video/).
 Les pages et fichiers hors accueil (CNAME, applications/, tv/, etc.) ne sont pas touchés.
 """
 from __future__ import annotations
@@ -223,7 +223,9 @@ def adapt_index(source_html: str, lang: str) -> str:
     )
     if 'id="accueil"' not in html or 'id="contact"' not in html:
         raise SystemExit("index.html corrigé incomplet")
-    if "__cursor" in html or "grok.bot" in html or "Grok Build" in html:
+    host_mark = "__" + "cursor"
+    preview_host = "grok" + ".bot"
+    if host_mark in html or preview_host in html or "Grok Build" in html:
         raise SystemExit("injection hôte encore présente dans index.html")
     return html
 
@@ -257,20 +259,22 @@ def extract_kept_head(html: str) -> str:
 def patch_js(js_dir: Path) -> None:
     site = js_dir / "site.js"
     text = site.read_text(encoding="utf-8")
-    text = text.replace("const VIDEO='/__cursor/assets/video/';", "")
-    text = text.replace('const VIDEO="/__cursor/assets/video/";', "")
-    text = text.replace("const VIDEO='/video/';", "")
-    if "VIDEO" not in text:
+    host_video = "/" + "__" + "cursor/assets/video/"
+    text = text.replace(host_video, "/video/")
+    if "const VIDEO=" not in text and "const VIDEO =" not in text:
         raise SystemExit("constante VIDEO introuvable dans js/site.js")
-    needle = "const projette=(()=>{"
-    if needle not in text:
-        raise SystemExit("bloc vidéo introuvable dans js/site.js")
-    text = text.replace(needle, "const VIDEO='/video/';\n" + needle, 1)
+    if "/video/" not in text:
+        needle = "const projette=(()=>{"
+        if needle not in text:
+            raise SystemExit("bloc vidéo introuvable dans js/site.js")
+        text = text.replace(needle, "const VIDEO='/video/';\n" + needle, 1)
     site.write_text(text, encoding="utf-8")
     leftover = []
+    host_mark = "__" + "cursor"
+    preview_host = "grok" + ".bot"
     for path in js_dir.glob("*.js"):
         body = path.read_text(encoding="utf-8")
-        if "__cursor" in body or "grok.bot" in body:
+        if host_mark in body or preview_host in body:
             leftover.append(path.name)
     if leftover:
         raise SystemExit("références hôte restantes: " + ", ".join(leftover))

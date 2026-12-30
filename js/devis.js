@@ -4,14 +4,16 @@ const net=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),uni=s=>net(s).repl
 const EXEMPLES={p1:'Borne de commande',p2:'Site web'};// la borne et le site web sont des exemples d'Applications : les demander coche Applications, et la demande garde le détail
 export function creeDevis({calme,dessous,trajet,pret}){ // dessous : le bas du menu à l'écran ; trajet : fait défiler la page en douceur ; pret : donne le message prêt aux liens WhatsApp
  const F=document.querySelector('#devis'),C=document.querySelector('#contact'),$=s=>F.querySelector(s),$$=s=>[...F.querySelectorAll(s)],T=C.querySelector('.ticket'),papier=T.firstElementChild,champ=i=>F.querySelector('#f-'+i),v=i=>champ(i).value.trim(),plein=matchMedia('(min-width:0px)');// le formulaire est en pleine largeur, sans cadre de borne
- let e=1,corps='',copie=0,faute=null;const plus=new Set;
+ let e=1,corps='',copie=0,faute=null,affiche=null;const plus=new Set;
  const pris=()=>$$('.tuile input').filter(x=>x.checked),mot=x=>tr(x.id==='p6'?'IA§menu':x.value),virgule=()=>rtl()?'، ':', ',detail=x=>x.id==='p7'&&plus.size?` (${[...plus].map(k=>tr(EXEMPLES[k])).join(virgule())})`:'';
  // ce qui dépend de la langue, de l'étape ou du choix
  const montre=()=>{const n=pris().length,b=$('.d-bas .d-bt'),rien=e===1&&!n;F.dataset.etape=e;$('.d-nom').textContent=tr(['Choisissez vos services','Vérifiez votre demande','Votre demande'][e-1]);$('.d-retour').hidden=e===1;
   C.querySelectorAll('.d-mode').forEach(p=>{p.innerHTML=uni(tr(e===1?'Choisissez un ou plusieurs services, puis appuyez sur Continuer.':'Laissez un téléphone ou un e-mail, puis appuyez sur Envoyer ma demande.'));p.hidden=e===3});$('.d-un').innerHTML=uni(tr('Au moins un moyen de contact : téléphone ou e-mail.'));
   $$('.d-etapes li').forEach((l,i)=>{l.className=i+1===e?'ici':i+1<e?'fait':'';i+1===e?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')});$$('.pan').forEach(p=>{p.inert=+p.dataset.pan!==e});
-  b.firstElementChild.textContent=tr(e===2?'Envoyer ma demande':n?`Continuer, ${n} service${n>1?'s choisis':' choisi'}`:'Choisissez un service');b.classList.toggle('vide',rien);b.setAttribute('aria-disabled',rien);$('.d-bas').hidden=e===3;const envoi=$('.d-envoi');if(envoi)envoi.hidden=e!==2;
-  $$('.tuile').forEach(t=>t.classList.toggle('prise',t.firstElementChild.checked));$('.d-lignes').innerHTML=e===2?pris().map(x=>`<li><b>${mot(x)+detail(x)}</b></li>`).join(' '):'';if(!copie)$('#copie-message span').textContent=tr('Copier le message');signale();pret(n||e>1?ecrit():'')};
+  b.firstElementChild.textContent=tr(e===2?'Envoyer ma demande':n?`Continuer · ${n} service${n>1?'s choisis':' choisi'}`:'Choisissez un service');b.classList.toggle('vide',rien);b.setAttribute('aria-disabled',rien);$('.d-bas').hidden=e===3;const envoi=$('.d-envoi');if(envoi)envoi.hidden=e!==2;
+  $$('.tuile').forEach(t=>t.classList.toggle('prise',t.firstElementChild.checked));$('.d-lignes').innerHTML=e===2?pris().map(x=>`<li><b>${mot(x)+detail(x)}</b></li>`).join(' '):'';
+  const vignette=$('#d-affiche');if(vignette){const on=!!affiche&&!!$('#p3')?.checked&&e<3;vignette.hidden=!on;if(on){vignette.querySelector('img').src=affiche.src;vignette.querySelector('img').alt=affiche.nom;vignette.querySelector('figcaption').textContent=`${tr('Affiche choisie')} : ${affiche.nom} (${affiche.n})`}}
+  if(!copie)$('#copie-message span').textContent=tr('Copier le message');signale();pret(n||e>1?ecrit():'')};
  // il faut pouvoir répondre : un téléphone ou un e-mail, au moins l'un des deux, et sans faute de frappe visible
  const manque=()=>{const t=v('tel'),m=v('mail');return!t&&!m?['tel',"Indiquez un téléphone ou un e-mail, pour que nous puissions vous répondre."]:t&&t.replace(/\D/g,'').length<8?['tel','Ce numéro de téléphone semble incomplet.']:m&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?['mail','Cette adresse e-mail semble incomplète.']:null};
  const signale=()=>{const t=faute?tr(faute[1]):'',p=$('.d-faute');if(p.textContent!==t)p.innerHTML=t?`<span>${uni(t)}</span>`:'';$('.champs').classList.toggle('manque',!!faute);for(const i of['tel','mail']){const x=champ(i),r=!!faute&&(faute[0]===i||!v('tel')&&!v('mail'));x.parentElement.classList.toggle('rouge',r);r?x.setAttribute('aria-invalid','true'):x.removeAttribute('aria-invalid')}};
@@ -38,6 +40,6 @@ export function creeDevis({calme,dessous,trajet,pret}){ // dessous : le bas du m
  montre();
  return{langue(){montre();if(e===3)imprime()},montre,
   // arriver au devis : p, ce qui est déjà choisi ; mot : le message préparé par l'aide
-  ouvre(p=[],m){let neuf=0;for(let k of p){if(EXEMPLES[k]){plus.add(k);k='p7'}const x=F.querySelector('#'+k);if(x){neuf||=!x.checked;x.checked=true}}if(m&&!champ('message').dataset.main){champ('message').value=m;if(e===2)grandit()}if(e===3||neuf&&e===2)va(1,0);montre();trajet(scrollY+place())},
+  ouvre(p=[],m,vue){let neuf=0;for(let k of p){if(EXEMPLES[k]){plus.add(k);k='p7'}const x=F.querySelector('#'+k);if(x){neuf||=!x.checked;x.checked=true}}if(vue)affiche=vue;if(m&&!champ('message').dataset.main){champ('message').value=m;if(e===2)grandit()}if(e===3||neuf&&e===2)va(1,0);montre();trajet(scrollY+place())},
   nomme(n){if(!champ('commerce').dataset.main){champ('commerce').value=n;if(pris().length)pret(ecrit())}}}
 }

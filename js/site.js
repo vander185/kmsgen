@@ -4,6 +4,7 @@ import*as EC from'./ecrans.js';
 import{creeVue,lieuDe,ecranDe,optique,FOYER,AMPLI}from'./vue.js';
 import{creeDevis}from'./devis.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],html=document.documentElement;
+const VIDEO='/video/';
 const garde=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},lit=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,test=html.hasAttribute('data-test');
 const entre=(a,b,x)=>Math.min(b,Math.max(a,x)),borne01=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)};
@@ -84,7 +85,7 @@ const NA=4,DUREE=.44;let rouleau=null,sensAff=1,voulue=0;
 const peintAff=(x,t)=>{const k=!rouleau?1:entre(0,1,(t-tAff)/DUREE);if(k>=1){EC.affiche(x,vueAff);compte();return true}
  if(!der.suit){der.suit=1;EC.affiche(rouleau[1],vueAff)}const h=x.canvas.height;if(calme){if(k>=.45)compte();x.fillStyle='#070B1C';x.fillRect(0,0,x.canvas.width,h);x.globalAlpha=k<.45?1-borne01(0,.45,k):borne01(.45,1,k);x.drawImage(rouleau[k<.45?0:1].canvas,0,0);x.globalAlpha=1;return false}/* mouvement réduit demandé par l'appareil : un fondu, l'une puis l'autre */const e=1-(1-k)**3,p=h*1.02*sensAff;if(e>.5)compte();/* le numéro change à l'instant où la nouvelle affiche occupe l'écran */x.fillStyle='#070B1C';x.fillRect(0,0,x.canvas.width,h);x.drawImage(rouleau[0].canvas,0,-e*p);x.drawImage(rouleau[1].canvas,0,(1-e)*p);return false};
 const enseigne=()=>{if(!vue){if(nomFixe)EC.enseigne(nomFixe,etat.nom,1);return}EC.enseigne(X.enseigne,etat.nom);vue.pose('enseigne',X.enseigne.canvas)};
-const redessine=()=>{html.style.setProperty('--m',etat.couleur);for(const k in der)delete der[k];enseigne();if(affF)roule();reveille()};
+const redessine=()=>{html.style.setProperty('--m',etat.couleur);for(const k in der)delete der[k];enseigne();if(affF)roule();if(borneF)poseBorne();reveille()};
 
 // ---------- Allumage ----------
 let allume=null; // {t0, tout} : tout = première fois (anneau, salle, enseigne)
@@ -197,13 +198,15 @@ let auDevis=false;const situe=()=>{try{history.replaceState(null,'',auDevis?'#co
 function arrive(s,muet){if(calme)for(const k in der)delete der[k];ici=s;de=s;vers=null;m=0;anim=null;lieuX=LIEUX.indexOf(s);vit=0;for(const k of LIEUX){const on=k===s;lieu[k].classList.toggle('ici',on);lieu[k].inert=!on}textes();marque();if(!muet)situe();secours();filT=null;filPose();prepare();if(suite){const x=suite;suite=null;if(x!==s)va(x)}}
 const secours=()=>{const p=pose2[ici];if(!html.classList.contains('sans-3d')||!p)return;const v=nomVue(ici),b=$('.secours').style;b.backgroundImage=`url(${RACINE}img/v/x-${v}.webp)`;b.backgroundPosition=`${p[0]}px ${p[1]}px`;b.backgroundSize=`${p[2]}px ${p[3]}px`;
  if(!nomFixe)return;const e=FIXE[v].e,s=nomFixe.canvas.style;s.display=e?'':'none';if(e){s.left=p[0]+e[0]*p[2]+'px';s.top=p[1]+e[1]*p[3]+'px';s.width=(e[2]-e[0])*p[2]+'px';s.height=(e[3]-e[1])*p[3]+'px'}
- affF.canvas.style.display=ici==='s3'?'':'none';if(ici==='s3')affF.canvas.style.transform=epouse(affF.canvas,QUAD[fmt].map(([a,b])=>[p[0]+a*p[2],p[1]+b*p[3]]))};
-// sans 3D : l'affiche est posée sur l'écran de la photo, avec la même perspective (coins : haut gauche, haut droite, bas droite, bas gauche)
-let affF=null;const QUAD={p:[[.27035,.16624],[.72362,.17175],[.72362,.55287],[.27035,.55827]],l:[[.5889,.17177],[.79623,.18002],[.79623,.7793],[.5889,.78737]]};
+ affF.canvas.style.display=ici==='s3'?'':'none';if(ici==='s3')affF.canvas.style.transform=epouse(affF.canvas,QUAD[fmt].map(([a,b])=>[p[0]+a*p[2],p[1]+b*p[3]]));poseBorne()};
+// sans 3D : l'affiche et la borne sont posées sur l'écran de la photo, avec la même perspective (coins : haut gauche, haut droite, bas droite, bas gauche)
+let affF=null,borneF=null;const QUAD={p:[[.27035,.16624],[.72362,.17175],[.72362,.55287],[.27035,.55827]],l:[[.5889,.17177],[.79623,.18002],[.79623,.7793],[.5889,.78737]]};
+const QUAD_B={s0p:[[.449,.358],[.553,.358],[.547,.464],[.453,.464]],s1p:[[.324,.190],[.656,.194],[.650,.514],[.330,.510]],s0l:[[.661,.418],[.708,.418],[.706,.556],[.662,.556]],s1l:[[.338,.152],[.492,.158],[.486,.612],[.342,.608]]};
+const poseBorne=()=>{if(!borneF)return;const p=pose2[ici],q=QUAD_B[nomVue(ici)],on=!!p&&!!q&&(ici==='s0'||ici==='s1');borneF.canvas.style.display=on?'':'none';if(!on)return;EC.borne(borneF,7.4,{accueil:true});borneF.canvas.style.transform=epouse(borneF.canvas,q.map(([a,b])=>[p[0]+a*p[2],p[1]+b*p[3]]))};
 const epouse=(c,[A,B,C,D])=>{const l=c.width,h=c.height,x1=B[0]-C[0],x2=D[0]-C[0],y1=B[1]-C[1],y2=D[1]-C[1],sx=A[0]-B[0]+C[0]-D[0],sy=A[1]-B[1]+C[1]-D[1],d=x1*y2-x2*y1,g=(sx*y2-x2*sy)/d,k=(x1*sy-sx*y1)/d;return`matrix3d(${[(B[0]-A[0]+g*B[0])/l,(B[1]-A[1]+g*B[1])/l,0,g/l,(D[0]-A[0]+k*D[0])/h,(D[1]-A[1]+k*D[1])/h,0,k/h,0,0,1,0,A[0],A[1],0,1].map(n=>+n.toPrecision(9)).join()})`};
 let roulant=0;const roule=()=>{cancelAnimationFrame(roulant);if(!peintAff(affF,now()))roulant=requestAnimationFrame(roule)};
 // la scène ne peut pas tourner ici : on passe aux photos, l'enseigne garde le nom du visiteur
-const passeAuxPhotos=()=>{vue=null;html.classList.add('sans-3d');nomFixe||=EC.toile(1280,256);nomFixe.canvas.className='ens';affF||=EC.toile(432,768);affF.canvas.className='aff';$('.secours').append(nomFixe.canvas,affF.canvas);garnit(etat.genre);fini();mesure();enseigne();let av=0;const file=h=>{if(!calme)requestAnimationFrame(file);if(h-av<31||!visible||document.hidden||$('dialog[open]'))return;av=h;const t=now();peintFil(t);peintCadres(t)};requestAnimationFrame(file)};
+const passeAuxPhotos=()=>{vue=null;html.classList.add('sans-3d');nomFixe||=EC.toile(1280,256);nomFixe.canvas.className='ens';affF||=EC.toile(432,768);affF.canvas.className='aff';borneF||=EC.toile(720,1280);borneF.canvas.className='bor';$('.secours').append(nomFixe.canvas,affF.canvas,borneF.canvas);garnit(etat.genre);fini();mesure();enseigne();let av=0;const file=h=>{if(!calme)requestAnimationFrame(file);if(h-av<31||!visible||document.hidden||$('dialog[open]'))return;av=h;const t=now();peintFil(t);peintCadres(t)};requestAnimationFrame(file)};
 // la lumière du menu suit le doigt d'un lieu à l'autre ; sur la façade et au devis, elle s'éteint
 const menu=$('#menu'),neon=menu.querySelector('.neon');let postes={},enBas=false;
 const releve=()=>{postes={};menu.querySelectorAll('[data-va],[data-vers]').forEach(b=>{if(b.offsetWidth)postes[b.dataset.va||b.dataset.vers]=[b.offsetLeft,b.offsetWidth,b.offsetTop,b.offsetHeight]})};
@@ -278,7 +281,7 @@ const montreAff=(i,sens=1)=>{voulue=(i+NA)%NA;const n=voulue;if(n===vueAff)retur
  if(P.every(EC.prete)){pose();return}Promise.race([Promise.all(P.map(EC.charge)),new Promise(r=>setTimeout(r,900))]).catch(()=>{}).then(pose)};
 const suivante=()=>montreAff(voulue+1);
 // l'affiche choisie part au devis : « Publicité » est déjà cochée et le message dit laquelle
-const veux=()=>{ferme();devis.ouvre(['p3'],`${tr('Affiche choisie :')} ${tr(EC.AFFICHES[etat.genre][affiche].t[0])} (${affiche+1}/${NA})`)};
+const veux=()=>{ferme();const nom=tr(EC.AFFICHES[etat.genre][affiche].t[0]),c=document.createElement('canvas');c.width=216;c.height=384;EC.affiche(c.getContext('2d'),affiche);devis.ouvre(['p3'],`${tr('Affiche choisie :')} ${nom} (${affiche+1}/${NA})`,{src:c.toDataURL('image/jpeg',.78),nom,n:`${affiche+1}/${NA}`})};
 
 // ---------- Le type de commerce : un bouton, une liste ----------
 const champ=$('#nom'),autre=$('#autre'),types=$('#types'),frais=()=>{for(const k in der)delete der[k];if(affF)roule();reveille()},une=(g,n=5)=>{const G=GENRES[g];G.une.concat(G.idees.filter(i=>!G.une.includes(i))).slice(0,n).forEach(i=>EC.charge(G.plats[i].i).then(frais))},garnit=g=>GENRES[g].plats.forEach(p=>EC.charge(p.i).then(frais));let appel=null;// une : les produits que montre la scène ; garnit : toute la carte, pour l'affiche, la borne d'essai et le site d'exemple. Une photo arrivée redessine les écrans
@@ -334,7 +337,6 @@ $$('.applis .tel').forEach(a=>a.addEventListener('click',()=>suiteAppli(a)));$('
 $$('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',reveille)});
 // ---------- La vidéo ----------
 // sur un écran tenu droit, le film est vertical ; ailleurs, il est large ; il est toujours entier. En 2K (« v », « l ») si l'appareil et la connexion suivent, sinon en Full HD (« w », « p »)
-const VIDEO='/video/';
 const projette=(()=>{
 const FILMS={film:'Film KMS Digitals',kms:'Vidéo : comment ça marche'},cine=$('#cinema'),ecr=cine.querySelector('.projo'),lect=cine.querySelector('video'),btn=q=>cine.querySelector('.c-'+q),fil=btn('temps'),duree=cine.querySelector('.duree'),lueur=cine.querySelector('.lueur').getContext('2d');
 const petitDebit=()=>{const c=navigator.connection;return !!c&&(c.saveData||/[23]g/.test(c.effectiveType||''))},droit=()=>innerHeight>innerWidth*1.15;
@@ -344,7 +346,6 @@ const forme=k=>k==='film'?droit()?lourd||etat.langue!=='fr'?'v':'w':'l':droit()?
 let film='',forma='',finie=false,cache=0,tire=false,souris=false,clavier=false;
 // « dehors » : la barre tient sous le film, sans rien couvrir ; elle reste alors toujours visible
 const range=()=>{const d=droit();cine.classList.toggle('haut',d);cine.classList.toggle('couche',!d&&innerHeight<=500);cine.classList.toggle('dehors',d&&btn('lire').getBoundingClientRect().top>=lect.getBoundingClientRect().bottom-3)};
-
 const charge=(k,joue)=>{const f=forme(k),u=`${VIDEO}${k}-${f}-${etat.langue}`,t=k===film?lect.currentTime:0;film=k;forma=f;range();if(t)lect.removeAttribute('poster');else lect.poster=`${VIDEO}${k}-${{w:'v',p:k==='film'?'l':'p'}[f]||f}-${etat.langue}.jpg`;lect.preload='auto';lect.src=u+'.mp4';if(t)lect.addEventListener('loadedmetadata',()=>{lect.currentTime=t},{once:true});if(joue)lect.play().catch(()=>{});dit()};
 // ce que disent les boutons
 const plein=()=>cine.classList.contains('rempli'),dit=()=>{const P=lect.paused;cine.classList.toggle('pause',P);cine.classList.toggle('fin',P&&(finie||lect.ended));cine.classList.toggle('muet',lect.muted);[['lire',P?'Lecture':'Pause'],['son',lect.muted?'Remettre le son':'Couper le son'],['plein',plein()?'Quitter le plein écran':'Plein écran']].forEach(([q,m])=>{btn(q).setAttribute('aria-label',tr(m));btn(q).title=tr(m)})};
@@ -355,7 +356,7 @@ const elargit=()=>{const F=document.fullscreenElement||document.webkitFullscreen
  else{const f=ecr.requestFullscreen||ecr.webkitRequestFullscreen;if(!f&&lect.webkitEnterFullscreen){lect.webkitEnterFullscreen();return}cine.classList.add('rempli');try{f?.call(ecr,{navigationUI:'hide'})?.catch?.(()=>{})}catch{}}dit()};// si l'appareil refuse le plein écran, la vidéo remplit quand même toute la fenêtre
 for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)){cine.classList.remove('rempli');dit()}});
 const dure=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`,temps=()=>{if(!lect.duration)return;cine.classList.toggle('fin',lect.paused&&(finie||lect.ended));const x=lect.currentTime/lect.duration;if(!tire)fil.value=x*1000;fil.style.setProperty('--p',(tire?fil.value/10:x*100)+'%');const m=`${dure(lect.currentTime)} / ${dure(lect.duration)}`;if(duree.textContent!==m){duree.textContent=m;fil.setAttribute('aria-valuetext',m)}marqueChap()};
-const chapitresDe=k=>{if(k==='kms')return[['Informatique',null],['Applications',0],['IA',36],['Publicité',8],['Devis',12]];const fr=etat.langue==='fr';return[['Informatique',null],['Applications',fr?6:4],['IA',fr?44:40],['Publicité',fr?40:36],['Devis',null]]};
+const chapitresDe=k=>{if(k==='kms')return[['Informatique',null],['Applications',40],['IA',36],['Publicité',null],['Devis',6.5]];const fr=etat.langue==='fr';return[['Informatique',null],['Applications',fr?48:43],['IA',fr?44:40],['Publicité',fr?40:36],['Devis',null]]};
 const dureeConnue=k=>k==='kms'?52.5:etat.langue==='fr'?61.875:54.3;
 const chapitres=cine.querySelector('#chapitres');
 const poseChap=k=>{if(!chapitres)return;const L=chapitresDe(k);chapitres.hidden=!L.length;chapitres.innerHTML=L.map(([n,t])=>t==null?`<span class="chap absent">${tr(n)}<small>${tr('Pas dans cette vidéo')}</small></span>`:`<button type="button" data-chap="${t}">${tr(n)}</button>`).join('')};
@@ -429,7 +430,9 @@ if(!leger)setTimeout(()=>{const v=$('.vignette'),a=v.querySelector('img');for(co
 const adresse=l=>history.replaceState(null,'',(l==='fr'?'/':`/${l}/`)+location.search+location.hash);
 // à l'adresse générale, le site s'ouvre dans la langue déjà choisie, sinon dans celle de l'appareil (langue.js) ; /nl/, /en/… gardent la leur
 {const racine=RACINE==='/',l=!racine||location.pathname==='/'?html.dataset.sienne||'fr':html.lang;if(racine&&l!==html.lang)adresse(l);parle(l)}
-const ancre={bornes:'s1',sites:'s2',publicite:'s3'}[location.hash.slice(1)];LIEUX.forEach(k=>lieu[k].inert=k!=='s0');textes();mesure();
+const ancreDe=()=>({bornes:'s1',sites:'s2',publicite:'s3'}[location.hash.slice(1)]);
+const ancre=ancreDe();LIEUX.forEach(k=>lieu[k].inert=k!=='s0');textes();mesure();
+addEventListener('hashchange',()=>{const s=ancreDe();if(s)va(s)});
 Promise.all(['400 40px "Tenor Sans"','400 40px "Red Hat Display"','600 40px "Red Hat Display"','700 40px "Red Hat Display"','800 40px "Red Hat Display"','900 40px "Red Hat Display"'].map(f=>document.fonts.load(f,'aéA')).concat(rtl()?[document.fonts.load('500 40px Alexandria','م')]:[])).catch(()=>{}).then(()=>{mesure();redessine()});
 if(vue){Promise.all(GENRES.cafe.une.map(i=>EC.charge(GENRES.cafe.plats[i].i))).then(()=>{delete der.borne});
  vue.charge(nomVue('s0')).promesse.then(()=>{enseigne();tEx=now()+3;if(calme)fini();else{allume={t0:now()+.15,tout:1}}if(ancre&&scrollY<=finV+3)setTimeout(()=>va(ancre),calme?0:300);requestAnimationFrame(trame);parti=true;suit();prepare();une(EX[1][1],1);if(!leger)setTimeout(()=>une(etat.genre),1500)},passeAuxPhotos)}else{passeAuxPhotos();if(ancre&&scrollY<=finV+3)va(ancre);else suit()}

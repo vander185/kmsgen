@@ -71,7 +71,7 @@
 <a class="bt lum appel" href="#contact">Demander mon devis gratuit</a> <small class="rassure">Gratuit et sans engagement</small>
 <button type="button" class="apercu" data-film="film"><span class="vignette" aria-hidden="true"><img src="/img/v/apercu-1.webp" width="288" height="180" alt=""><i class="joue"></i></span><span class="lien">Voir la vidéo</span></button></div></div>
 <form id="nommer" class="barre"><button type="button" class="type" aria-haspopup="dialog"><i class="med" data-k=""></i><span class="mots"><small>Type de commerce</small> <b class="valeur">Choisissez</b></span><i class="fleche"></i></button>
-<div class="rang"><label class="vh" for="nom">Nom de votre commerce</label> <input id="nom" type="text" maxlength="28" placeholder="Nom de votre commerce" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="bt lum second">Essayer</button></div></form></div>
+<div class="rang"><label class="vh" for="nom">Nom de votre commerce</label> <input id="nom" type="text" maxlength="40" placeholder="Nom de votre commerce" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="bt lum second">Allumer</button></div></form></div>
 <div class="apres" hidden><div class="encart"><div class="relief"><h2 tabindex="-1">Et voilà.</h2>
 <p>Tout porte maintenant votre nom.</p>
 <a class="bt lum appel" href="#contact">Demander mon devis gratuit</a> <small class="rassure">Gratuit et sans engagement</small></div></div>
@@ -81,7 +81,8 @@
 
 <section class="lieu" id="bornes" data-v="s1"><div class="texte"><div class="encart"><div class="relief">
 <h2>Vos clients commandent et paient eux-mêmes</h2>
-<p>Par carte ou avec leur téléphone. Votre équipe reçoit la commande aussitôt. <button type="button" class="lien" data-detail="d-bornes">Tous les détails</button></p></div></div>
+<p>Par carte ou avec leur téléphone. Votre équipe reçoit la commande aussitôt. <button type="button" class="lien" data-detail="d-bornes">Tous les détails</button></p>
+<p class="exemple-prix">Les prix du menu sont des exemples fictifs.</p></div></div>
 <div class="cta"><button type="button" class="bt lum second" data-essai>Essayer la borne</button></div>
 </div></section>
 
@@ -162,6 +163,7 @@
 <label class="tuile"><input type="checkbox" id="p7" value="Applications"><i class="plume t-appli" aria-hidden="true"></i><span>Applications</span> <small>Borne, site web, application</small></label>
 <label class="tuile"><input type="checkbox" id="p6" value="IA"><i class="plume t-ia" aria-hidden="true"></i><span data-cle="IA§menu">IA</span> <small>Répond à vos clients</small></label>
 <label class="tuile"><input type="checkbox" id="p3" value="Publicité"><i class="plume t-pub" aria-hidden="true"></i><span>Publicité</span> <small>Affiches et vidéos</small></label>
+<figure class="d-affiche" id="d-affiche" hidden><img alt=""><figcaption></figcaption></figure>
 </fieldset>
 <div class="pan" data-pan="2"><ul class="d-lignes" data-nom></ul>
 <div class="champs">
@@ -204,6 +206,8 @@
 
 <footer>
 <p>KMS Digitals, Bruxelles. Informatique, applications, IA, publicité, bornes et sites web.</p>
+<nav class="pied-liens" aria-label="Services"><a href="#informatique" data-vers="informatique">Informatique</a> <a href="#applications" data-vers="applications">Applications</a> <a href="#ia" data-vers="ia">IA</a> <a href="#offre-publicite" data-vers="offre-publicite">Publicité</a></nav>
+<p class="pied-contact">Contact : <a href="mailto:contact@kmsgen.com">contact@kmsgen.com</a> · <a href="tel:+32476172455" dir="ltr">+32 476 17 24 55</a> · Bruxelles</p>
 <details id="mentions"><summary>Mentions légales</summary> <p>Éditeur et responsable : Ahmed El Farissi, KMS Digitals, Bruxelles, Belgique. Contact : <a href="mailto:contact@kmsgen.com">contact@kmsgen.com</a> <a href="tel:+32476172455" dir="ltr">+32 476 17 24 55</a></p> <p>Horaires : lundi au samedi 9h00–18h00, dimanche fermé.</p></details>
 <details><summary>Vie privée</summary> <p>Ce site n'utilise ni cookie ni outil de suivi. Le formulaire ouvre votre propre messagerie, avec la demande déjà écrite. Rien n'est enregistré ici. Seul votre choix de langue est gardé, dans votre navigateur.</p> <p>WhatsApp est un service de Meta. Quand vous nous y écrivez, ses règles s'appliquent.</p> <p>L'aide IA envoie vos questions à ElevenLabs, notre prestataire d'intelligence artificielle, qui rédige les réponses et garde la conversation 30 jours. N'y écrivez rien de confidentiel.</p></details>
 <details><summary>Images créées avec l'IA</summary> <p>Les images de la boutique, de la borne, du site et des affiches de ce site sont des exemples créés avec l'IA. Elles ne montrent pas un commerce réel. Les prix visibles sur ces exemples sont fictifs.</p></details>
@@ -245,7 +249,12 @@
 <div><dt>En images</dt> <dd>Affiches et vidéos créées avec l'IA, pour votre vitrine et vos réseaux.</dd></div>
 <div><dt>Un exemple</dt> <dd>L'aide IA de ce site. Posez-lui une question.</dd></div></dl>
 <div class="f-pied"><button type="button" class="bt verre" data-aide>Essayer l'aide IA</button> <a class="bt lum" href="#contact" data-projet="p6">Demander mon devis gratuit</a></div></dialog>
-<dialog class="feuille" id="d-applis" aria-labelledby="ta"><form method="dialog"><button class="ferme" aria-label="Fermer"></button></form> <h2 id="ta">Les applications KMS</h2> <p>Pour smartphone Android et pour TV.</p>
+<dialog class="feuille" id="d-applis" aria-labelledby="ta"><form method="dialog"><button class="ferme" aria-label="Fermer"></button></form> <h2 id="ta">Les applications KMS</h2> <p>Pour smartphone Android et pour TV. Nous pouvons aussi créer celle de votre commerce.</p>
+<dl>
+<div><dt>Sur Android et TV</dt> <dd>Les applications KMS s'installent sur un smartphone Android ou sur une TV.</dd></div>
+<div><dt>Borne et site web</dt> <dd>La borne et le site prennent les commandes et le paiement, à votre image.</dd></div>
+<div><dt>Sur mesure</dt> <dd>Une application pour votre commerce, si vous en avez besoin.</dd></div></dl>
+<p>Téléchargez les applications KMS</p>
 <ul class="applis">
 <li><img src="/img/kms-athan.webp" width="320" height="320" alt="" loading="lazy"><div><div class="nom"><h3 id="n-athan">KMS Athan</h3> <a class="tel" id="l-athan" aria-labelledby="l-athan n-athan" href="/applications/KMS-Athan.apk">Télécharger</a></div> <p>Horaires de prière, Coran et Qibla.</p></div></li>
 <li><img src="/img/kms-player.webp" width="320" height="320" alt="" loading="lazy"><div><div class="nom"><h3 id="n-player">KMS Player</h3> <a class="tel" id="l-player" aria-labelledby="l-player n-player" href="/applications/KMS-Player.apk">Télécharger</a></div> <p>Un lecteur pour vos listes M3U et Xtream. Il ne fournit aucune chaîne.</p></div></li>
