@@ -96,6 +96,16 @@ def copy_tree(src: Path, dest: Path) -> None:
             shutil.copy2(item, target)
 
 
+def copy_missing(src: Path, dest: Path) -> None:
+    dest.mkdir(parents=True, exist_ok=True)
+    for item in src.iterdir():
+        target = dest / item.name
+        if item.is_dir():
+            copy_missing(item, target)
+        elif not target.exists():
+            shutil.copy2(item, target)
+
+
 def json_ld(description: str) -> str:
     data = {
         "@context": "https://schema.org",
@@ -288,8 +298,9 @@ def main() -> None:
         if not (src / required).exists():
             raise SystemExit(f"manquant dans la source: {required}")
 
-    for folder in ("css", "js", "fonts", "img", "video"):
+    for folder in ("css", "js", "fonts", "img"):
         copy_tree(src / folder, ROOT / folder)
+    copy_missing(src / "video", ROOT / "video")
     if (src / "thumb.jpg").exists():
         shutil.copy2(src / "thumb.jpg", ROOT / "thumb.jpg")
 
